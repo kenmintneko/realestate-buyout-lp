@@ -1,0 +1,20 @@
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+
+# 事業計画・顧客データはこのリポジトリに置かない
+docs/
+*.xlsx
+*.docx
+*.pptx
+
+# 運用メモ（CPA基準・取引実績・インタビュー由来の記述）は公開しない。
+# 手元の butuage/docs/LP_v1_運用メモ.md を参照。
+README.md
