@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>個人情報の取り扱いについて｜株式会社ネクサスエージェント 買取窓口</title>
 <meta name="robots" content="noindex, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,43 +24,44 @@
 
 <main class="sec">
   <div class="wrap">
-    <div class="panel">
-      <span class="panel__label">個人情報の取り扱い</span>
+    <h1 class="sec-h">
+      <span class="sec-h__en">PRIVACY</span>
+      <span class="sec-h__ja">個人情報の取り扱いについて</span>
+    </h1>
 
-      <!--
-        ▼▼ 差し替え必須 ▼▼
-        以下は枠のみ。法務から受領した正式な本文に差し替えること。
-        役割分担表では「プライバシーポリシー」は NA様の担当。
-        Meta 広告はリード獲得フォームを持つ LP にプライバシーポリシーの
-        設置を求めるため、未設置のまま配信すると審査で落ちる。
-      -->
-      <div class="legal">
-        <p class="legal__todo">
-          本ページは枠のみです。法務確認済みの本文に差し替えてください。
-        </p>
+    <!--
+      ▼▼ 差し替え必須 ▼▼
+      以下は枠のみ。法務から受領した正式な本文に差し替えること。
+      役割分担表では「プライバシーポリシー」は NA様の担当。
+      Meta 広告はリード獲得フォームを持つ LP にプライバシーポリシーの
+      設置を求めるため、未設置のまま配信すると審査で落ちる。
+    -->
+    <div class="legal">
+      <p class="legal__todo">
+        本ページは枠のみです。法務確認済みの本文に差し替えてください。
+      </p>
 
-        <h2>1. 取得する情報</h2>
-        <p>（会社名、担当者名、電話番号、メールアドレス、送信いただいた物件資料など）</p>
+      <h2>1. 取得する情報</h2>
+      <p>（会社名、担当者名、電話番号、メールアドレス、送信いただいた物件資料など）</p>
 
-        <h2>2. 利用目的</h2>
-        <p>（買取査定の回答、取引に関するご連絡、および当社サービスのご案内など）</p>
+      <h2>2. 利用目的</h2>
+      <p>（買取査定の回答、取引に関するご連絡、および当社サービスのご案内など）</p>
 
-        <h2>3. 第三者提供</h2>
-        <p>（法令に基づく場合を除き提供しない旨など）</p>
+      <h2>3. 第三者提供</h2>
+      <p>（法令に基づく場合を除き提供しない旨など）</p>
 
-        <h2>4. 委託</h2>
-        <p>（業務委託先への提供と監督について）</p>
+      <h2>4. 委託</h2>
+      <p>（業務委託先への提供と監督について）</p>
 
-        <h2>5. 開示・訂正・削除の請求</h2>
-        <p>（受付窓口と手続き）</p>
+      <h2>5. 開示・訂正・削除の請求</h2>
+      <p>（受付窓口と手続き）</p>
 
-        <h2>6. 広告配信における情報の利用</h2>
-        <p>（Cookie・Meta ピクセル等による計測とオプトアウト方法）</p>
+      <h2>6. 広告配信における情報の利用</h2>
+      <p>（Cookie・Meta ピクセル等による計測とオプトアウト方法）</p>
 
-        <h2>7. お問い合わせ窓口</h2>
-        <p>株式会社ネクサスエージェント<br>
-        〒530-0015　大阪府大阪市北区中崎西2-4-12　梅田センタービル22F</p>
-      </div>
+      <h2>7. お問い合わせ窓口</h2>
+      <p>株式会社ネクサスエージェント<br>
+      〒530-0015　大阪府大阪市北区中崎西2-4-12　梅田センタービル22F</p>
     </div>
   </div>
 </main>
@@ -74,17 +79,19 @@
 </footer>
 
 <style>
-  .legal { max-width: 46em; }
+  .legal { max-width: 46em; margin: 40px auto 0; }
   .legal__todo {
-    border: 1px dashed var(--shu);
-    color: var(--shu);
+    background: rgba(217, 160, 60, .12);
+    border: 1px dashed #d9a03c;
+    border-radius: 12px;
+    color: #8a5e12;
     font-size: 13px;
     font-weight: 700;
-    padding: 12px 14px;
-    margin-bottom: 28px;
+    padding: 14px 18px;
+    margin-bottom: 32px;
   }
-  .legal h2 { font-size: 15px; margin-top: 26px; }
-  .legal p { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+  .legal h2 { font-size: 15px; margin-top: 30px; letter-spacing: .04em; }
+  .legal p { font-size: 14px; color: var(--text-2); margin-top: 10px; }
 </style>
 </body>
 </html>

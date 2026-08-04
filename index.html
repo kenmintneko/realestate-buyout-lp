@@ -18,12 +18,17 @@
 <!-- TODO: 1200x630 の OG 画像を用意して差し替え -->
 <meta property="og:image" content="assets/og.png">
 
+<!-- コーポレートサイトと同じ書体 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 
-<!-- ===== 計測タグ設置箇所（README.md 参照） =====
+<!-- ===== 計測タグ設置箇所 =====
      Meta ピクセル / GA4 のスニペットをここに貼る。
      ピクセル未設置のまま配信すると CV が取れないため、出稿前に必ず設置する。
-================================================== -->
+============================== -->
 </head>
 <body>
 <a class="skip" href="#form">問い合わせフォームへ移動</a>
@@ -68,11 +73,11 @@
         <dl class="facts">
           <div class="facts__item">
             <dt>年間買取</dt>
-            <dd><b>1,100</b><span>件</span></dd>
+            <dd><b class="num">1,100</b><span>件</span></dd>
           </div>
           <div class="facts__item">
             <dt>取引社数</dt>
-            <dd><b>250</b><span>社超</span></dd>
+            <dd><b class="num">250</b><span>社超</span></dd>
           </div>
           <div class="facts__item">
             <dt>机上回答</dt>
@@ -82,40 +87,42 @@
         <p class="facts__note">2025年実績。件数は区分・一棟の合計。</p>
       </div>
 
-      <!-- シグネチャー：空欄の机上査定 返答書 -->
+      <!-- シグネチャー：空欄の机上査定カード -->
       <figure class="chit" aria-labelledby="chit-title">
-        <div class="chit__head">
-          <span class="chit__title" id="chit-title">机上査定　返答書</span>
-          <span class="chit__no">No.<i>______</i></span>
-        </div>
+        <div class="chit__inner">
+          <div class="chit__head">
+            <span class="chit__title" id="chit-title">机上査定　返答書</span>
+            <span class="chit__no">No.______</span>
+          </div>
 
-        <dl class="chit__rows">
-          <div class="chit__row">
-            <dt>物件</dt>
-            <dd class="chit__blank">貴社ご紹介物件</dd>
-          </div>
-          <div class="chit__row">
-            <dt>所在</dt>
-            <dd class="chit__blank"></dd>
-          </div>
-          <div class="chit__row">
-            <dt>築年</dt>
-            <dd class="chit__blank">問いません</dd>
-          </div>
-          <div class="chit__row chit__row--answer">
-            <dt>回答</dt>
-            <dd><b>当日中</b>にお返しします</dd>
-          </div>
-        </dl>
+          <dl class="chit__rows">
+            <div class="chit__row">
+              <dt>物件</dt>
+              <dd class="chit__blank">貴社ご紹介物件</dd>
+            </div>
+            <div class="chit__row">
+              <dt>所在</dt>
+              <dd class="chit__blank"></dd>
+            </div>
+            <div class="chit__row">
+              <dt>築年</dt>
+              <dd class="chit__blank">問いません</dd>
+            </div>
+            <div class="chit__row chit__row--answer">
+              <dt>回答</dt>
+              <dd><b>当日中</b>にお返しします</dd>
+            </div>
+          </dl>
+
+          <figcaption>
+            図面が届いた日のうちに、机上の目安をお返しします。<br>
+            買う・買わないの結論は7日以内に。
+          </figcaption>
+        </div>
 
         <div class="chit__stamp" aria-hidden="true">
-          <span class="chit__stampText">受<br>付</span>
+          <span class="chit__stampText">受付</span>
         </div>
-
-        <figcaption>
-          図面が届いた日のうちに、机上の目安をお返しします。<br>
-          買う・買わないの結論は7日以内に。
-        </figcaption>
       </figure>
 
     </div>
@@ -124,30 +131,34 @@
   <!-- ============ 01 止まっている物件 ============ -->
   <section class="sec" id="stuck">
     <div class="wrap">
-      <div class="panel">
-        <span class="panel__label">01　こんな物件、手元で止まっていませんか</span>
+      <h2 class="sec-h">
+        <span class="sec-h__en">CHECK</span>
+        <span class="sec-h__ja">こんな物件、手元で止まっていませんか</span>
+      </h2>
 
-        <ul class="stuck__list">
-          <li>他社に「エリア対象外」と言われた</li>
-          <li>築年数を理由に金額が付かなかった</li>
-          <li>サブリース付きで買主が見つからない</li>
-          <li>入居者・管理でトラブルを抱えている</li>
-          <li>低層・狭小で断られた</li>
-          <li>査定を依頼したが、そもそも返事が来ない</li>
-        </ul>
+      <ul class="stuck">
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>他社に「エリア対象外」と言われた</li>
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>築年数を理由に金額が付かなかった</li>
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>サブリース付きで買主が見つからない</li>
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>入居者・管理でトラブルを抱えている</li>
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>低層・狭小で断られた</li>
+        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>査定を依頼したが、そもそも返事が来ない</li>
+      </ul>
 
-        <p class="stuck__close">
-          ひとつでも当てはまる物件があれば、その1件だけお送りください。<br class="br--sp">
-          まとめてご紹介いただく必要はありません。
-        </p>
-      </div>
+      <p class="stuck__close">
+        ひとつでも当てはまる物件があれば、その1件だけお送りください。<br class="br--sp">
+        まとめてご紹介いただく必要はありません。
+      </p>
     </div>
   </section>
 
   <!-- ============ 02 返し方 ============ -->
   <section class="sec sec--tint" id="flow">
     <div class="wrap">
-      <h2 class="sec__h2">返し方を、先に約束します</h2>
+      <h2 class="sec-h">
+        <span class="sec-h__en">FLOW</span>
+        <span class="sec-h__ja">返し方を、先に約束します</span>
+      </h2>
       <p class="sec__sub">物上げは待たされた時点で機会を失います。だから当社は、返す速さと結論を出す期限を先に決めています。</p>
 
       <ol class="flow">
@@ -173,99 +184,105 @@
   <!-- ============ 03 強い領域 ============ -->
   <section class="sec" id="area">
     <div class="wrap">
-      <div class="panel">
-        <span class="panel__label">02　当社が強い領域</span>
+      <h2 class="sec-h">
+        <span class="sec-h__en">STRENGTH</span>
+        <span class="sec-h__ja">当社が強い領域</span>
+      </h2>
 
-        <div class="area__grid">
-          <div class="area__block">
-            <h3 class="area__h3">大阪・関西の区分</h3>
-            <p class="area__body">主戦場は大阪市内中心部から近郊まで。京都・兵庫もお受けします。一棟もご相談ください。</p>
-            <p class="area__stat"><b>61</b><span>%</span><i>昨年取引の関西比率</i></p>
-          </div>
-          <div class="area__block">
-            <h3 class="area__h3">関東の区分</h3>
-            <p class="area__body">東京都・横浜・千葉・埼玉。関西と同じ体制で、同じ速さでお返しします。</p>
-            <p class="area__stat"><b>23</b><span>%</span><i>昨年取引の関東比率</i></p>
-          </div>
-          <div class="area__block">
-            <h3 class="area__h3">現金決済</h3>
-            <p class="area__body">融資特約を付けません。審査待ちで日程が動くことがなく、築年数のある物件もそのまま検討できます。</p>
-            <p class="area__stat"><b>0</b><span>日</span><i>融資審査の待ち時間</i></p>
-          </div>
+      <div class="area">
+        <div class="area__block">
+          <h3 class="area__h3">大阪・関西の区分</h3>
+          <p class="area__body">主戦場は大阪市内中心部から近郊まで。京都・兵庫もお受けします。一棟もご相談ください。</p>
+          <p class="area__stat"><b class="num">61</b><span>%</span><i>昨年取引の関西比率</i></p>
         </div>
-
-        <p class="area__note">
-          買取の可否は物件ごとの判断です。一律の基準は設けていないため、迷う物件こそお送りください。
-        </p>
+        <div class="area__block">
+          <h3 class="area__h3">関東の区分</h3>
+          <p class="area__body">東京都・横浜・千葉・埼玉。関西と同じ体制で、同じ速さでお返しします。</p>
+          <p class="area__stat"><b class="num">23</b><span>%</span><i>昨年取引の関東比率</i></p>
+        </div>
+        <div class="area__block">
+          <h3 class="area__h3">現金決済</h3>
+          <p class="area__body">融資特約を付けません。審査待ちで日程が動くことがなく、築年数のある物件もそのまま検討できます。</p>
+          <p class="area__stat"><b class="num">0</b><span>日</span><i>融資審査の待ち時間</i></p>
+        </div>
       </div>
+
+      <p class="area__note">
+        買取の可否は物件ごとの判断です。一律の基準は設けていないため、迷う物件こそお送りください。
+      </p>
     </div>
   </section>
 
   <!-- ============ 04 書類 ============ -->
-  <section class="sec sec--ink" id="paperwork">
-    <div class="wrap paperwork">
-      <p class="paperwork__eyebrow">少人数で回している会社さまへ</p>
-      <h2 class="paperwork__h2">契約書と重要事項説明書は、<br>当社で作ります。</h2>
-      <p class="paperwork__body">
-        ドラフトの作成・チェックは当社が引き受けます。取引先アンケートで最も評価をいただいているのがこの部分です。
-        社長が営業を兼ねている会社さまほど、ここの手間が効きます。
-      </p>
+  <section class="paperwork" id="paperwork">
+    <div class="paperwork__inner">
+      <div class="wrap">
+        <p class="paperwork__eyebrow">少人数で回している会社さまへ</p>
+        <h2 class="paperwork__h2">契約書と重要事項説明書は、<br>当社で作ります。</h2>
+        <p class="paperwork__body">
+          ドラフトの作成・チェックは当社が引き受けます。取引先アンケートで最も評価をいただいているのがこの部分です。
+          社長が営業を兼ねている会社さまほど、ここの手間が効きます。
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- ============ 05 事例 ============ -->
   <section class="sec" id="cases">
     <div class="wrap">
-      <div class="panel">
-        <span class="panel__label">03　買取事例</span>
+      <h2 class="sec-h">
+        <span class="sec-h__en">CASE</span>
+        <span class="sec-h__ja">買取事例</span>
+      </h2>
 
-        <!--
-          ▼▼ 差し替え必須 ▼▼
-          以下3件はレイアウト確認用のダミーです。掲載可否の決裁を取り、
-          NA様から受領した実データに差し替えてから配信すること。
-          未差し替えのまま公開すると景表法上の問題になり得ます。
-          （検証計画では「大阪・築古ワンルーム区分の買取事例3件」「悪条件物件の実例1〜2件」を8月上旬までに受領予定）
-        -->
-        <ul class="cases">
-          <li class="cases__item is-dummy">
-            <p class="cases__tag">ダミー</p>
-            <dl class="cases__spec">
-              <div><dt>所在</dt><dd>大阪市○○区</dd></div>
-              <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-              <div><dt>築年</dt><dd>○○年</dd></div>
-              <div><dt>状況</dt><dd>他社で金額が伸びず</dd></div>
-            </dl>
-            <p class="cases__note">回答まで○日／決済まで○日</p>
-          </li>
-          <li class="cases__item is-dummy">
-            <p class="cases__tag">ダミー</p>
-            <dl class="cases__spec">
-              <div><dt>所在</dt><dd>大阪府○○市</dd></div>
-              <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-              <div><dt>築年</dt><dd>○○年</dd></div>
-              <div><dt>状況</dt><dd>サブリース付き</dd></div>
-            </dl>
-            <p class="cases__note">回答まで○日／決済まで○日</p>
-          </li>
-          <li class="cases__item is-dummy">
-            <p class="cases__tag">ダミー</p>
-            <dl class="cases__spec">
-              <div><dt>所在</dt><dd>東京都○○区</dd></div>
-              <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-              <div><dt>築年</dt><dd>○○年</dd></div>
-              <div><dt>状況</dt><dd>入居者トラブルあり</dd></div>
-            </dl>
-            <p class="cases__note">回答まで○日／決済まで○日</p>
-          </li>
-        </ul>
-      </div>
+      <!--
+        ▼▼ 差し替え必須 ▼▼
+        以下3件はレイアウト確認用のダミーです。掲載可否の決裁を取り、
+        NA様から受領した実データに差し替えてから配信すること。
+        未差し替えのまま公開すると景表法上の問題になり得ます。
+      -->
+      <ul class="cases">
+        <li class="cases__item is-dummy">
+          <p class="cases__tag">ダミー</p>
+          <dl class="cases__spec">
+            <div><dt>所在</dt><dd>大阪市○○区</dd></div>
+            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
+            <div><dt>築年</dt><dd>○○年</dd></div>
+            <div><dt>状況</dt><dd>他社で金額が伸びず</dd></div>
+          </dl>
+          <p class="cases__note">回答まで○日／決済まで○日</p>
+        </li>
+        <li class="cases__item is-dummy">
+          <p class="cases__tag">ダミー</p>
+          <dl class="cases__spec">
+            <div><dt>所在</dt><dd>大阪府○○市</dd></div>
+            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
+            <div><dt>築年</dt><dd>○○年</dd></div>
+            <div><dt>状況</dt><dd>サブリース付き</dd></div>
+          </dl>
+          <p class="cases__note">回答まで○日／決済まで○日</p>
+        </li>
+        <li class="cases__item is-dummy">
+          <p class="cases__tag">ダミー</p>
+          <dl class="cases__spec">
+            <div><dt>所在</dt><dd>東京都○○区</dd></div>
+            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
+            <div><dt>築年</dt><dd>○○年</dd></div>
+            <div><dt>状況</dt><dd>入居者トラブルあり</dd></div>
+          </dl>
+          <p class="cases__note">回答まで○日／決済まで○日</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- ============ 06 FAQ ============ -->
-  <section class="sec" id="faq">
+  <section class="sec sec--tint" id="faq">
     <div class="wrap">
-      <h2 class="sec__h2">よくいただく確認</h2>
+      <h2 class="sec-h">
+        <span class="sec-h__en">FAQ</span>
+        <span class="sec-h__ja">よくいただく確認</span>
+      </h2>
 
       <div class="faq">
         <details class="faq__item">
@@ -305,16 +322,19 @@
   <!-- ============ 07 フォーム ============ -->
   <section class="sec sec--form" id="form">
     <div class="wrap">
-      <div class="panel panel--form">
-        <span class="panel__label">04　物件を送る</span>
+      <h2 class="sec-h">
+        <span class="sec-h__en">CONTACT</span>
+        <span class="sec-h__ja">物件を送る</span>
+      </h2>
 
+      <div class="formCard">
         <p class="form__lead">
           物件が特定できる情報だけで足ります。図面をお持ちであれば、内容の記入は不要です。
         </p>
 
         <!--
           ▼▼ 送信先を設定するまで CV は記録されません ▼▼
-          action を実際のエンドポイントに差し替える（README.md「フォーム送信先」参照）
+          action を実際のエンドポイントに差し替える（README 参照）
         -->
         <form class="form" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
 

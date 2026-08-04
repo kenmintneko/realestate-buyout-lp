@@ -36,7 +36,8 @@
 
   /* ---------- スクロール表示 ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.panel, .flow__step, .paperwork, .faq, .sec__h2');
+    // skew をかけている .paperwork は transform が競合するため対象外
+    var targets = document.querySelectorAll('.sec-h, .flow__step, .area__block, .cases__item, .formCard');
     var revealObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
