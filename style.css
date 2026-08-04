@@ -177,14 +177,36 @@ img { max-width: 100%; display: block; }
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 40px;
+  gap: 32px;
+}
+
+/* 狭い画面は「コピー → 担当者 → CTA → 査定カード」の順に見せる。
+   ファーストビューに顔と CTA の両方を入れるため、表示順だけ入れ替える
+   （DOM順は CTA が先なので、キーボード操作では先に CTA に届く）。
+   display:contents で担当者と査定カードを個別に並べ替える */
+@media (max-width: 899px) {
+  .fv__visual { display: contents; }
+  .fv__copy   { order: 1; }
+  .portrait   { order: 2; width: min(70%, 240px); }
+  .fv__action { order: 3; }
+  .chit       { order: 4; }
 }
 @media (min-width: 900px) {
   .fv__grid {
-    grid-template-columns: minmax(0, 1fr) 404px;
-    gap: 52px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    grid-template-areas:
+      "copy   visual"
+      "action visual";
+    /* 右列（担当者＋査定カード）の高さが余っても、
+       左列の1行目に余白が配分されないよう固定する */
+    grid-template-rows: min-content 1fr;
+    column-gap: 48px;
+    row-gap: 28px;
+    align-items: start;
   }
+  .fv__copy   { grid-area: copy; }
+  .fv__action { grid-area: action; }
+  .fv__visual { grid-area: visual; align-self: center; }
 }
 
 /* ============ FV 右カラム：担当者 ＋ 査定カード ============ */
@@ -245,9 +267,11 @@ img { max-width: 100%; display: block; }
   margin-bottom: 24px;
 }
 
+/* 1行目「区分のワンルームマンションを」14文字が左カラム（約578px）に
+   収まる上限が 40px。これを超えると3行に割れる */
 .fv__h1 {
-  font-size: clamp(27px, 6.4vw, 48px);
-  line-height: 1.4;
+  font-size: clamp(26px, 5.6vw, 40px);
+  line-height: 1.45;
   letter-spacing: 0.01em;
 }
 .fv__h1 em {
@@ -274,8 +298,17 @@ img { max-width: 100%; display: block; }
 }
 @media (min-width: 760px) { .fv__lead { font-size: 16px; } }
 
+/* 2文目（即日回答）が主要メッセージなので一段強く出す */
+.fv__lead strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(17px, 3.4vw, 20px);
+  font-weight: 700;
+  color: var(--teal-dp);
+  letter-spacing: 0.01em;
+}
+
 .fv__cta {
-  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
@@ -546,6 +579,10 @@ img { max-width: 100%; display: block; }
 
 .br--sp { display: none; }
 @media (max-width: 599px) { .br--sp { display: inline; } }
+
+/* 狭い画面では自然折り返しに任せる */
+.br--pc { display: none; }
+@media (min-width: 760px) { .br--pc { display: inline; } }
 
 /* ============ 01 止まっている物件 ============ */
 .stuck {
