@@ -87,8 +87,19 @@
         <p class="facts__note">2025年実績。件数は区分・一棟の合計。</p>
       </div>
 
-      <!-- シグネチャー：空欄の机上査定カード -->
-      <figure class="chit" aria-labelledby="chit-title">
+      <div class="fv__visual">
+
+        <!--
+          ▼▼ 差し替え推奨 ▼▼
+          担当者を撮影した切り抜き（透過PNG/WebP、縦横比 400:460 前後）に差し替える。
+          撮影の指示は docs/LP_v1_運用メモ.md「FVの人物写真」を参照。
+        -->
+        <figure class="portrait">
+          <img src="assets/portrait-placeholder.svg" alt="買取を担当する営業担当者" width="400" height="420" loading="eager" decoding="async">
+        </figure>
+
+        <!-- シグネチャー：空欄の机上査定カード -->
+        <figure class="chit" aria-labelledby="chit-title">
         <div class="chit__inner">
           <div class="chit__head">
             <span class="chit__title" id="chit-title">机上査定　返答書</span>
@@ -120,10 +131,12 @@
           </figcaption>
         </div>
 
-        <div class="chit__stamp" aria-hidden="true">
-          <span class="chit__stampText">受付</span>
-        </div>
-      </figure>
+          <div class="chit__stamp" aria-hidden="true">
+            <span class="chit__stampText">受付</span>
+          </div>
+        </figure>
+
+      </div>
 
     </div>
   </section>

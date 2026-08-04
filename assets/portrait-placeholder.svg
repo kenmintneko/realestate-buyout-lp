@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="買取を担当する営業担当者">
+  <!--
+    差し替え用プレースホルダ。
+    実際の担当者を撮影した切り抜き（透過PNG/WebP、縦横比 400:420 前後）に
+    差し替えることを前提にしています。
+    撮影の指示は docs/LP_v1_運用メモ.md「FVの人物写真」を参照。
+  -->
+  <defs>
+    <linearGradient id="tie" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#5dbfcf"/>
+      <stop offset="1" stop-color="#94c319"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 首 -->
+  <path d="M181 182h38v62c0 10-9 17-19 17s-19-7-19-17z" fill="#e3a97d"/>
+  <!-- あごの落ち影 -->
+  <path d="M181 182h38v13c-6 8-13 12-19 12s-13-4-19-12z" fill="#cd9065"/>
+
+  <!-- ジャケット -->
+  <path d="M40 420v-84c0-38 27-70 64-79l62-15 34 50 34-50 62 15c37 9 64 41 64 79v84z" fill="#3f4a55"/>
+  <!-- 左肩のハイライト -->
+  <path d="M40 420v-84c0-38 27-70 64-79l14-3c-37 13-62 44-62 82v84z" fill="#4d5a68"/>
+
+  <!-- シャツ（襟元のV） -->
+  <path d="M170 244l30 48 30-48-30-12z" fill="#ffffff"/>
+  <path d="M200 232l30 12-7 11-23-9-23 9-7-11z" fill="#f1f5f7"/>
+
+  <!-- ネクタイ -->
+  <path d="M200 284l-12 8 12 56 12-56z" fill="url(#tie)"/>
+  <path d="M200 250l-17 15 17 19 17-19z" fill="url(#tie)"/>
+  <path d="M200 250l-17 15 5 6 12-12 12 12 5-6z" fill="#ffffff" opacity=".2"/>
+
+  <!-- 襟（シャツの白を見せるため内側を広く取る） -->
+  <path d="M170 240l38 30-36 34-32-46z" fill="#36404c"/>
+  <path d="M230 240l-38 30 36 34 32-46z" fill="#36404c"/>
+  <path d="M170 240l38 30-11 10-38-32z" fill="#2e3740"/>
+  <path d="M230 240l-38 30 11 10 38-32z" fill="#2e3740"/>
+
+  <!-- 耳 -->
+  <ellipse cx="142" cy="142" rx="9" ry="14" fill="#efbb95"/>
+  <ellipse cx="258" cy="142" rx="9" ry="14" fill="#efbb95"/>
+
+  <!-- 顔 -->
+  <path d="M200 64c33 0 58 26 58 64 0 42-26 74-58 74s-58-32-58-74c0-38 25-64 58-64z" fill="#f7cda8"/>
+
+  <!-- 髪（ベース＋前髪の流れ） -->
+  <path d="M200 56c35 0 60 27 60 68 0 5 0 9-1 13-3-19-11-30-26-36-15-6-29-2-43 6-13 7-25 13-34 16-8 2-13 8-16 17-1-5-1-11-1-16 0-41 26-68 61-68z" fill="#2f2a26"/>
+
+  <!-- 眉 -->
+  <path d="M170 124c7-5 16-5 22-1" stroke="#3b322b" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+  <path d="M208 123c6-4 15-4 22 1" stroke="#3b322b" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- 目（笑っている） -->
+  <path d="M171 145c4-8 14-8 18 0" stroke="#332c26" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M211 145c4-8 14-8 18 0" stroke="#332c26" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+
+  <!-- 頬 -->
+  <ellipse cx="169" cy="161" rx="12" ry="7" fill="#ef9f86" opacity=".36"/>
+  <ellipse cx="231" cy="161" rx="12" ry="7" fill="#ef9f86" opacity=".36"/>
+
+  <!-- 鼻 -->
+  <path d="M200 148c3 6 2 9-3 10" stroke="#dda07a" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+
+  <!-- 口 -->
+  <path d="M189 173c5 8 18 8 23 0" stroke="#c4715c" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

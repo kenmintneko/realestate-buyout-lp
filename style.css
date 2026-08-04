@@ -181,9 +181,54 @@ img { max-width: 100%; display: block; }
 }
 @media (min-width: 900px) {
   .fv__grid {
-    grid-template-columns: minmax(0, 1fr) 384px;
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) 404px;
+    gap: 52px;
     align-items: center;
+  }
+}
+
+/* ============ FV 右カラム：担当者 ＋ 査定カード ============ */
+.fv__visual { position: relative; }
+
+/* ブランド色の円に人物を置く（コーポレートサイトの丸い面に合わせる） */
+.portrait {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 116%, rgba(255,255,255,.5) 0 38%, transparent 39%),
+    linear-gradient(155deg, rgba(148,195,25,.34) 0%, rgba(93,191,207,.34) 100%);
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: var(--noise);
+  opacity: .22;
+  pointer-events: none;
+}
+.portrait img {
+  position: relative;
+  width: 84%;
+  height: auto;
+  filter: drop-shadow(0 10px 22px rgba(47, 143, 136, .18));
+}
+
+/* 査定カードは人物の下に少し重ねる */
+.fv__visual .chit { margin-top: 22px; }
+@media (min-width: 900px) {
+  .portrait { width: 322px; }
+  .fv__visual .chit {
+    margin-top: -32px;
+    margin-left: -14px;
+    width: calc(100% + 14px);
   }
 }
 
