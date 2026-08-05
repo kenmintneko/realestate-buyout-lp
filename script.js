@@ -1,9 +1,10 @@
 /* 物上げ業者向け 買取LP #1
    JS は 3つ：スクロール表示／モバイル固定CTA／2ステップフォーム
 
-   フォームは FV と最下部の2つ。どちらも同じ2ステップ構成：
-     STEP1 物件情報（マイソク添付、または概要のセレクト）
-     STEP2 ご連絡先（会社名・担当者名・電話・メール・同意）
+   フォームは index.html に2つ（FV・最下部）と no-myosoku.html に1つ。
+   どれも同じ2ステップ構成：
+     STEP1 物件情報 … index.html は販売図面の添付、no-myosoku.html は概要の選択
+     STEP2 ご連絡先 … 会社名・担当者名・電話・メール・同意
    ページ遷移せず切り替えるのは、添付ファイルを保持したまま送信するため
    （GET では file を次ページに渡せない）。
 
@@ -109,7 +110,7 @@
   }
 
   /* STEP1：フォームの種類で条件が変わる
-       index.html      … マイソクの添付が必須（ない人は no-myosoku.html へ）
+       index.html      … 販売図面（マイソク）の添付が必須（ない人は no-myosoku.html へ）
        no-myosoku.html … エリアの選択が必須 */
   function validateStep1(form, step1) {
     var file = form.querySelector('[name="files"]');
@@ -118,7 +119,7 @@
     if (file && !area) {
       var hasFile = file.files && file.files.length > 0;
       if (!hasFile) {
-        showBlockError(step1, 'マイソクを添付してください。お持ちでない場合は下のリンクからお進みください。');
+        showBlockError(step1, '販売図面（マイソク）を添付してください。お持ちでない場合は下のリンクからお進みください。');
         return false;
       }
     } else if (area) {
