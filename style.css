@@ -226,48 +226,72 @@ table { border-collapse: collapse; width: 100%; }
 .badge {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 13px 18px;
-  background: linear-gradient(180deg, #fffdf4 0%, #ffffff 62%);
-  border: 2.5px solid #d9b249;
-  border-radius: 20px;
-  box-shadow:
-    0 10px 26px rgba(176, 132, 36, .2),
-    inset 0 0 0 1px rgba(255, 255, 255, .9);
+  gap: 0;
+  padding: 12px 10px;
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(62, 58, 57, .1);
 }
 .badge__laurel {
-  height: 68px;
+  height: 92px;
   width: auto;
   flex: none;
 }
 .badge__laurel--r { transform: scaleX(-1); }
-.badge__body { text-align: center; padding-inline: 4px; }
+
+.badge__body {
+  text-align: center;
+  padding-inline: 2px;
+  line-height: 1.2;
+}
 .badge__label {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-2);
+  letter-spacing: 0.04em;
+  color: var(--teal-dp);
 }
 .badge__value {
-  margin: 0;
+  margin-top: 2px;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 2px;
-  line-height: 1.15;
+  gap: 1px;
 }
 .badge__value b {
-  font-size: clamp(28px, 5.6vw, 38px);
+  font-size: clamp(30px, 6vw, 36px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--teal-dp);
+}
+.badge__value span {
+  font-size: 20px;
   font-weight: 700;
   color: var(--teal-dp);
 }
-.badge__value span { font-size: 14px; font-weight: 700; color: var(--text-2); }
-.badges__note { margin-top: 12px; font-size: 11px; color: var(--text-3); }
+.badge__suffix {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--teal-dp);
+}
+.badge__note {
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
 
-@media (max-width: 429px) {
-  .badge { padding: 8px 12px; gap: 0; }
-  .badge__laurel { height: 50px; }
+@media (max-width: 459px) {
+  .badges { gap: 10px; }
+  .badge { padding: 10px 6px; }
+  .badge__laurel { height: 80px; }
   .badge__label { font-size: 11px; }
+  .badge__value b { font-size: 26px; }
+  .badge__value span { font-size: 16px; }
+  .badge__suffix { font-size: 17px; }
+  .badge__note { font-size: 8px; }
 }
 
 /* ============ FV の簡易フォーム ============ */
@@ -721,13 +745,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .cases__spec dt { color: var(--text-3); }
 .cases__spec dd { margin: 0; }
-.cases__note {
-  margin-top: auto;
-  padding-top: 14px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--teal-dk);
-}
+.cases__spec > div:last-child { border-bottom: 0; }
 .cases__foot {
   margin-top: 26px;
   text-align: center;
