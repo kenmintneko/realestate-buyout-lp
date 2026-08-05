@@ -123,7 +123,7 @@ table { border-collapse: collapse; width: 100%; }
 .fv {
   position: relative;
   padding-block: 32px 44px;
-  background: #2f9b91;
+  background: linear-gradient(118deg, #2b9990 0%, #4aa544 56%, #79ae1c 100%);
   color: #fff;
   overflow: hidden;
 }
@@ -495,7 +495,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .qstep__alt a { font-weight: 700; }
 
-.qform__next { margin-top: 18px; width: 100%; }
+.qform__next { display: flex; width: 100%; max-width: 330px; margin: 18px auto 0; }
 .qform__back {
   display: block;
   margin: 14px auto 0;
@@ -559,12 +559,20 @@ table { border-collapse: collapse; width: 100%; }
   cursor: pointer;
   transition: transform .18s, box-shadow .18s;
 }
-/* MOTA と同じ黒ピル。左に「完全無料」の白ピル、右に行動の文言 */
+/* MOTA と同じ黒ピル。「完全無料」は左端に置き、行動の文言はボタンの中央。
+   右側に同じ幅のスペーサーを入れて中央を釣り合わせている。 */
 .btn--primary {
   color: #fff;
   background: #1b1b1b;
   box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
-  gap: 14px;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 14px;
+}
+.btn--primary::after {
+  content: "";
+  flex: none;
+  width: 74px;
 }
 .btn--primary:hover {
   background: #313131;
@@ -584,16 +592,18 @@ table { border-collapse: collapse; width: 100%; }
   border-radius: 999px;
   line-height: 1.2;
 }
-.btn__main { font-size: 16px; }
+.btn__main {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+}
 
 .btn--lg {
-  min-height: 66px;
-  font-size: 18px;
-  padding: 0 52px;
+  width: 100%;
+  max-width: 380px;
+  min-height: 64px;
 }
-@media (max-width: 599px) {
-  .btn--lg { width: 100%; padding: 0 24px; font-size: 17px; }
-}
+.btn--lg .btn__main { font-size: 17px; }
 
 /* ============ CTAブロック（反復パーツ）============ */
 .ctaBlock {
@@ -1060,7 +1070,7 @@ table { border-collapse: collapse; width: 100%; }
   width: 20px; height: 20px; margin: 4px 0 0;
   accent-color: var(--teal); flex: none;
 }
-.btn--submit { margin-top: 26px; width: 100%; min-height: 66px; }
+.btn--submit { display: flex; width: 100%; max-width: 330px; min-height: 64px; margin: 26px auto 0; }
 
 .form__alt {
   margin-top: 28px;
