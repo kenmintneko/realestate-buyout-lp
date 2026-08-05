@@ -204,58 +204,61 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--teal-dp);
 }
 
-/* 実績バッジ（MOTAのFV下のバッジ2つに相当） */
+/* ============ 実績バッジ（月桂樹つき）============
+   MOTA の FV バッジと同じ形：白い角丸カード＋金の枠＋左右に金の月桂樹。
+   金は枠と葉だけに使い、数値はブランド色のままにしてトンマナを保つ。 */
 .badges {
-  margin-top: 22px;
-  max-width: 330px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 10px;
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
-.badges__item { padding-right: 8px; }
-.badges__item + .badges__item {
-  border-left: 1px solid rgba(72, 180, 172, .25);
-  padding-left: 16px;
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #fffdf4 0%, #ffffff 62%);
+  border: 2.5px solid #d9b249;
+  border-radius: 20px;
+  box-shadow:
+    0 10px 26px rgba(176, 132, 36, .2),
+    inset 0 0 0 1px rgba(255, 255, 255, .9);
 }
-.badges__item dt { font-size: 11px; letter-spacing: 0.08em; color: var(--text-3); }
-.badges__item dd { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; }
-.badges b {
-  font-size: clamp(22px, 4.6vw, 30px);
+.badge__laurel {
+  height: 68px;
+  width: auto;
+  flex: none;
+}
+.badge__laurel--r { transform: scaleX(-1); }
+.badge__body { text-align: center; padding-inline: 4px; }
+.badge__label {
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+.badge__value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.15;
+}
+.badge__value b {
+  font-size: clamp(28px, 5.6vw, 38px);
+  font-weight: 700;
   color: var(--teal-dp);
 }
-.badges span { font-size: 11px; color: var(--text-2); }
-.badges__note { margin-top: 10px; font-size: 11px; color: var(--text-3); }
+.badge__value span { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.badges__note { margin-top: 12px; font-size: 11px; color: var(--text-3); }
 
-/* 担当者写真 */
-.portrait { margin: 0 auto; width: min(100%, 300px); }
-.portrait--fv { margin-top: 26px; }
-@media (min-width: 960px) {
-  /* コピーの下・簡易フォームの左隣に大きく置く（MOTAのFV人物の位置） */
-  .portrait--fv { width: 310px; margin: 26px 0 0 auto; }
+@media (max-width: 429px) {
+  .badge { padding: 8px 12px; gap: 0; }
+  .badge__laurel { height: 50px; }
+  .badge__label { font-size: 11px; }
 }
-.portrait__circle {
-  aspect-ratio: 1;
-  padding: 4px;
-  border-radius: 50%;
-  background: var(--grad);
-  box-shadow: 0 18px 44px rgba(47, 143, 136, .2);
-}
-.portrait__circle img {
-  width: 100%; height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-}
-.portrait__note {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--text-3);
-}
-@media (min-width: 960px) { .portrait__note { text-align: left; } }
 
 /* ============ FV の簡易フォーム ============ */
 .quote {
