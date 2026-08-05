@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 <!-- ===== 計測タグ設置箇所 =====
@@ -29,10 +29,7 @@
 
 <main class="sec sec--form">
   <div class="wrap">
-    <h1 class="sec-h">
-      <span class="sec-h__en">THANK YOU</span>
-      <span class="sec-h__ja">送信を受け付けました</span>
-    </h1>
+    <h1 class="sec-h">送信を受け付けました</h1>
     <p class="sec__sub">
       当日中に担当より、机上の金額または確認事項をご連絡します。<br>
       18:30 以降にお送りいただいた場合は、翌営業日の午前にお返しします。
@@ -41,20 +38,20 @@
     <div class="formCard">
       <h2 class="thanks__h2">このあとの流れ</h2>
 
-      <ol class="flow thanks__flow">
-        <li class="flow__step">
-          <span class="flow__no">01</span>
-          <h3 class="flow__h3">当日中に机上の金額を返す</h3>
+      <ol class="steps thanks__flow">
+        <li class="step">
+          <span class="step__num">STEP 1</span>
+          <h3 class="step__h3">当日中に机上の金額を返す</h3>
           <p>お電話またはメールでご連絡します。追加資料が必要な場合も、その連絡自体を当日中に入れます。</p>
         </li>
-        <li class="flow__step">
-          <span class="flow__no">02</span>
-          <h3 class="flow__h3">7日で白黒つける</h3>
+        <li class="step">
+          <span class="step__num">STEP 2</span>
+          <h3 class="step__h3">7日で白黒つける</h3>
           <p>買う・買わないをはっきりお伝えします。買えない場合も理由をお返しします。</p>
         </li>
-        <li class="flow__step">
-          <span class="flow__no">03</span>
-          <h3 class="flow__h3">契約書類は当社で作成</h3>
+        <li class="step">
+          <span class="step__num">STEP 3</span>
+          <h3 class="step__h3">契約書類は当社で作成</h3>
           <p>契約書・重要事項説明書のドラフト作成とチェックをお引き受けします。</p>
         </li>
       </ol>
@@ -85,9 +82,14 @@
 </footer>
 
 <style>
-  .thanks__h2 { font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+  .thanks__h2 { font-size: 17px; font-weight: 700; }
   .thanks__flow { margin-top: 22px; }
-  .thanks__flow .flow__step { border: 1px solid var(--line); box-shadow: none; }
+  /* index の STEP は4枚だが、ここは3枚なので3カラムにする */
+  @media (min-width: 768px) {
+    .thanks__flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .thanks__flow .step { border: 1px solid var(--line); text-align: left; }
+  .thanks__flow .step__text { margin-top: 8px; }
   .thanks__back { margin-top: 30px; text-align: center; }
 </style>
 </body>
