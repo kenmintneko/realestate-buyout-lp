@@ -123,10 +123,13 @@ img { max-width: 100%; display: block; }
   gap: 12px;
   flex-wrap: wrap;
 }
-.topbar__co {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+/* 公式サイトと同じロゴ（header-logo-gr.svg） */
+.topbar__logo {
+  height: 30px;
+  width: auto;
+}
+@media (max-width: 479px) {
+  .topbar__logo { height: 25px; }
 }
 .topbar__unit {
   font-size: 11px;
