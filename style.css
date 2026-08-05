@@ -112,8 +112,6 @@ table { border-collapse: collapse; width: 100%; }
 }
 .topbar__logo { height: 28px; width: auto; }
 @media (max-width: 479px) { .topbar__logo { height: 24px; } }
-.topbar__lic { font-size: 11px; color: var(--ink-3); }
-@media (max-width: 639px) { .topbar__lic { display: none; } }
 
 /* ============ FV ============ */
 .fv {
