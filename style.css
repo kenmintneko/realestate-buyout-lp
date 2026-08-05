@@ -233,17 +233,19 @@ img { max-width: 100%; display: block; }
   .portrait { width: 340px; }
 }
 
-/* 呼びかけ＝選別装置 */
+/* 呼びかけ＝選別装置。見出しと並ぶ大きさで出す */
 .hail {
   display: inline-block;
-  font-size: 12px;
+  font-size: clamp(19px, 4.2vw, 32px);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
   color: #fff;
   background: var(--grad-solid);
-  padding: 7px 18px;
+  padding: 9px 26px;
   border-radius: 999px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 20px rgba(72, 180, 172, .24);
 }
 
 /* 1行目「区分のワンルームマンションを」14文字が左カラム（約578px）に
