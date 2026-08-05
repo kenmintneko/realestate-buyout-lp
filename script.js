@@ -16,10 +16,45 @@
     }
   }
 
+  /* ---------- FVの簡易フォーム → 本フォームへ引き継ぐ ---------- */
+  var quoteBtn = document.querySelector('[data-jump]');
+  if (quoteBtn) {
+    quoteBtn.addEventListener('click', function () {
+      var area = document.getElementById('q-area');
+      var age = document.getElementById('q-age');
+      var size = document.getElementById('q-size');
+      var detail = document.getElementById('f-detail');
+
+      // 選んだ内容を本フォームの「物件の所在・築年・現況」に書き出す
+      if (detail) {
+        var parts = [];
+        if (area && area.value) parts.push('エリア：' + area.value);
+        if (age && age.value) parts.push('築年数：' + age.value);
+        if (size && size.value) parts.push('専有面積：' + size.value);
+        if (parts.length) {
+          var carried = parts.join('／');
+          detail.value = detail.value
+            ? carried + '\n' + detail.value
+            : carried + '\n';
+        }
+      }
+
+      var target = document.querySelector(quoteBtn.getAttribute('data-jump'));
+      if (!target) return;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+      // スクロール後に最初の入力へフォーカスを送る
+      var first = document.getElementById('f-company');
+      if (first) {
+        window.setTimeout(function () { first.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
+      }
+      track('InitiateCheckout', { content_name: 'quote_form_fv' });
+    });
+  }
+
   /* ---------- スクロール表示 ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    // skew をかけている .paperwork は transform が競合するため対象外
-    var targets = document.querySelectorAll('.sec-h, .flow__step, .area__block, .cases__item, .formCard');
+    var targets = document.querySelectorAll('.sec-h, .reason, .step, .cases__item, .voice, .formCard, .cmp');
     var revealObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {

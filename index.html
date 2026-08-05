@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>区分のワンルームマンションを高値で買う自信あります｜株式会社ネクサスエージェント 買取窓口</title>
-<meta name="description" content="物上げ業者・仲介会社さま向け。区分のワンルームマンションを高値で買う自信あります。図面を投げてくれたら即日回答します。築古・サブリース付き・入居者トラブルありの区分もご相談ください。年間買取1,000件超。">
+<title>区分のワンルームマンションを高値で買う自信あります｜株式会社ネクサスエージェント</title>
+<meta name="description" content="不動産会社様専用。区分のワンルームマンションを高値で買う自信あります。図面を投げてくれたら即日回答します。築古・サブリース付き・入居者トラブルありの区分もご相談ください。年間買取1,000件超。">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://example.com/lp/v1/">
 
 <!-- OG -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="区分のワンルームマンションを高値で買う自信あります">
-<meta property="og:description" content="図面を投げてくれたら即日回答します。株式会社ネクサスエージェント 買取窓口。">
+<meta property="og:description" content="不動産会社様専用。図面を投げてくれたら即日回答します。">
 <meta property="og:url" content="https://example.com/lp/v1/">
 <meta property="og:site_name" content="株式会社ネクサスエージェント">
 <meta property="og:locale" content="ja_JP">
@@ -21,7 +21,7 @@
 <!-- コーポレートサイトと同じ書体 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 
@@ -31,7 +31,7 @@
 ============================== -->
 </head>
 <body>
-<a class="skip" href="#form">問い合わせフォームへ移動</a>
+<a class="skip" href="#form">査定依頼フォームへ移動</a>
 
 <header class="topbar">
   <div class="wrap topbar__inner">
@@ -61,45 +61,20 @@
           築古、サブリース付き、入居者トラブルあり。<br class="br--pc">
           他社で金額が伸びなかった物件こそ、お見せください。
         </p>
-      </div>
 
-      <div class="fv__action">
-        <div class="fv__cta">
-          <a class="btn btn--primary btn--stack" href="#form">
-            <span class="btn__note">完全無料・即日回答</span>
-            <span class="btn__main">図面を送って金額を聞く</span>
-          </a>
-          <!-- ▼ 電話番号は仮。実際のフリーダイヤルに差し替える（tel: の数字も） -->
-          <a class="btn btn--tel" href="tel:0120000000" data-track="tel_fv">
-            <span class="btn__telLabel">電話で相談</span>
-            <span class="btn__telNo">0120-xxxx-xxxx</span>
-          </a>
-        </div>
-
-        <dl class="facts">
-          <div class="facts__item">
+        <dl class="badges">
+          <div class="badges__item">
             <dt>年間買取</dt>
             <dd><b class="num">1,000</b><span>件超</span></dd>
           </div>
-          <div class="facts__item">
+          <div class="badges__item">
             <dt>机上回答</dt>
             <dd><b>即日</b></dd>
           </div>
         </dl>
-        <p class="facts__note">2025年実績。件数は区分・一棟の合計。</p>
-      </div>
+        <p class="badges__note">2025年実績。件数は区分・一棟の合計。</p>
 
-      <!-- 狭い画面では CSS の order で CTA より前に表示する（DOM順は CTA が先） -->
-      <div class="fv__visual">
-        <!--
-          ▼▼ 差し替え推奨 ▼▼
-          Pexels のフリー素材（photo ID 7845290）を仮で使用。
-          Pexels License は商用利用可・クレジット不要だが、
-          「写っている人物がサービスを推奨しているように見せる使い方」は禁止条項。
-          実際の担当者を撮影した写真に差し替えるのが本筋。
-          詳細は docs/LP_v1_運用メモ.md「FVの人物写真」を参照。
-        -->
-        <figure class="portrait">
+        <figure class="portrait portrait--fv">
           <div class="portrait__circle">
             <img src="assets/portrait.jpg" alt="" width="800" height="800" loading="eager" decoding="async">
           </div>
@@ -107,125 +82,291 @@
         </figure>
       </div>
 
+      <!-- FVに置く簡易フォーム。選んだ内容は下の本フォームに引き継ぐ -->
+      <div class="quote" id="quote">
+        <div class="quote__head">
+          <p class="quote__lead"><b>30秒</b>で入力完了</p>
+          <p class="quote__title">かんたん査定依頼</p>
+        </div>
+
+        <div class="quote__body">
+          <div class="quote__row">
+            <label class="quote__label" for="q-area">物件のエリア</label>
+            <div class="quote__selectWrap">
+              <select class="quote__select" id="q-area">
+                <option value="">選択してください</option>
+                <option>大阪府</option>
+                <option>京都府</option>
+                <option>兵庫県</option>
+                <option>東京都</option>
+                <option>神奈川県</option>
+                <option>千葉県</option>
+                <option>埼玉県</option>
+                <option>その他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quote__row">
+            <label class="quote__label" for="q-age">築年数</label>
+            <div class="quote__selectWrap">
+              <select class="quote__select" id="q-age">
+                <option value="">選択してください</option>
+                <option>10年以内</option>
+                <option>11〜20年</option>
+                <option>21〜30年</option>
+                <option>31〜40年</option>
+                <option>41年以上</option>
+                <option>わからない</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quote__row">
+            <label class="quote__label" for="q-size">専有面積</label>
+            <div class="quote__selectWrap">
+              <select class="quote__select" id="q-size">
+                <option value="">選択してください</option>
+                <option>15㎡未満</option>
+                <option>15〜20㎡</option>
+                <option>20〜25㎡</option>
+                <option>25〜30㎡</option>
+                <option>30㎡以上</option>
+                <option>わからない</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--stack quote__submit" type="button" data-jump="#form">
+            <span class="btn__note">完全無料・即日回答</span>
+            <span class="btn__main">無料査定を依頼する</span>
+          </button>
+
+          <p class="quote__tel">
+            お急ぎの方はお電話でも受け付けています<br>
+            <!-- ▼ 電話番号は仮。実際のフリーダイヤルに差し替える（tel: の数字も） -->
+            <a href="tel:0120000000" data-track="tel_fv">0120-xxxx-xxxx</a>
+            <span>平日 9:30〜18:30</span>
+          </p>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ============ 01 止まっている物件 ============ -->
-  <section class="sec" id="stuck">
+  <!-- ============ CTA（反復パーツ）============ -->
+  <div class="ctaBlock">
+    <div class="wrap ctaBlock__inner">
+      <p class="ctaBlock__note">図面を送るだけ。<b>完全無料・即日回答</b></p>
+      <a class="btn btn--primary btn--lg" href="#form">無料査定を依頼する</a>
+    </div>
+  </div>
+
+  <!-- ============ 他社との違い ============ -->
+  <section class="sec" id="compare">
     <div class="wrap">
       <h2 class="sec-h">
-        <span class="sec-h__en">CHECK</span>
-        <span class="sec-h__ja">こんな物件、手元で止まっていませんか</span>
+        <span class="sec-h__en">COMPARE</span>
+        <span class="sec-h__ja">他社との違い</span>
       </h2>
+      <p class="sec__sub">物上げは待たされた時点で機会を失います。当社が先に決めているのは、返す速さと結論を出す期限です。</p>
 
-      <ul class="stuck">
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>他社に「エリア対象外」と言われた</li>
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>築年数を理由に金額が付かなかった</li>
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>サブリース付きで買主が見つからない</li>
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>入居者・管理でトラブルを抱えている</li>
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>低層・狭小で断られた</li>
-        <li class="stuck__item"><span class="stuck__check" aria-hidden="true"></span>査定を依頼したが、そもそも返事が来ない</li>
-      </ul>
+      <!--
+        右列は「一般的な買取業者」の傾向をまとめたもので、特定他社の記述ではない。
+        断定を避けた表現にしてある（根拠：取引先アンケートおよび業者ヒアリング）。
+      -->
+      <div class="cmp">
+        <table class="cmp__table">
+          <thead>
+            <tr>
+              <th scope="col" class="cmp__label"></th>
+              <th scope="col" class="cmp__us">当社</th>
+              <th scope="col" class="cmp__them">一般的な買取業者</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">机上査定の回答</th>
+              <td class="cmp__us"><b>即日</b></td>
+              <td class="cmp__them">数日かかることが多い</td>
+            </tr>
+            <tr>
+              <th scope="row">買う・買わないの結論</th>
+              <td class="cmp__us"><b>7日以内</b></td>
+              <td class="cmp__them">保留のまま連絡が来ないことがある</td>
+            </tr>
+            <tr>
+              <th scope="row">築40年超の区分</th>
+              <td class="cmp__us"><b>ご相談ください</b></td>
+              <td class="cmp__them">築年数で対象外になりやすい</td>
+            </tr>
+            <tr>
+              <th scope="row">サブリース付き</th>
+              <td class="cmp__us"><b>契約を継承</b></td>
+              <td class="cmp__them">買主が見つかりにくい</td>
+            </tr>
+            <tr>
+              <th scope="row">契約書・重要事項説明書</th>
+              <td class="cmp__us"><b>当社が作成</b></td>
+              <td class="cmp__them">売主側で用意することが多い</td>
+            </tr>
+            <tr>
+              <th scope="row">決済</th>
+              <td class="cmp__us"><b>現金（融資特約なし）</b></td>
+              <td class="cmp__them">融資審査の期間が必要</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <p class="stuck__close">
-        ひとつでも当てはまる物件があれば、その1件だけお送りください。<br class="br--sp">
-        まとめてご紹介いただく必要はありません。
-      </p>
+      <p class="cmp__note">右列は取引先アンケートと業者ヒアリングから整理した一般的な傾向で、特定の会社を指すものではありません。</p>
     </div>
   </section>
 
-  <!-- ============ 02 返し方 ============ -->
-  <section class="sec sec--tint" id="flow">
+  <!-- ============ CTA ============ -->
+  <div class="ctaBlock">
+    <div class="wrap ctaBlock__inner">
+      <p class="ctaBlock__note">迷う物件こそ、まず1件だけ。<b>30秒で入力完了</b></p>
+      <a class="btn btn--primary btn--lg" href="#form">無料査定を依頼する</a>
+    </div>
+  </div>
+
+  <!-- ============ 選ばれる3つの理由 ============ -->
+  <section class="sec sec--tint" id="reasons">
     <div class="wrap">
       <h2 class="sec-h">
-        <span class="sec-h__en">FLOW</span>
-        <span class="sec-h__ja">返し方を、先に約束します</span>
+        <span class="sec-h__en">REASON</span>
+        <span class="sec-h__ja">選ばれる3つの理由</span>
       </h2>
-      <p class="sec__sub">物上げは待たされた時点で機会を失います。だから当社は、返す速さと結論を出す期限を先に決めています。</p>
 
-      <ol class="flow">
-        <li class="flow__step">
-          <span class="flow__no">01</span>
-          <h3 class="flow__h3">図面を送る</h3>
-          <p>フォーム・メール・電話のいずれでも。マイソクや販売図面をそのままお送りいただければ、それだけで足ります。</p>
+      <ol class="reasons">
+        <li class="reason">
+          <p class="reason__no"><span>01</span></p>
+          <div class="reason__body">
+            <h3 class="reason__h3">「返事が来ない」がありません</h3>
+            <p class="reason__text">
+              図面が届いた日のうちに机上の金額をお返しします。追加の資料をお願いする場合も、その連絡自体を当日中に入れます。
+              買えない場合も理由をお伝えし、7日以内に白黒つけます。
+            </p>
+            <dl class="reason__stat">
+              <div><dt>机上回答</dt><dd><b>即日</b></dd></div>
+              <div><dt>結論まで</dt><dd><b class="num">7</b><span>日以内</span></dd></div>
+            </dl>
+          </div>
         </li>
-        <li class="flow__step">
-          <span class="flow__no">02</span>
-          <h3 class="flow__h3">当日中に机上の金額を返す</h3>
-          <p>担当が直接お返しします。追加の資料をお願いする場合も、その連絡自体を当日中に入れます。</p>
+
+        <li class="reason">
+          <p class="reason__no"><span>02</span></p>
+          <div class="reason__body">
+            <h3 class="reason__h3">築年数・条件で断りません</h3>
+            <p class="reason__text">
+              現金決済で融資特約を付けないため、金融機関の担保評価に縛られません。一律の買取基準を設けていないので、
+              他社で止まった物件こそお送りください。
+            </p>
+            <ul class="checks">
+              <li>他社に「エリア対象外」と言われた</li>
+              <li>築年数を理由に金額が付かなかった</li>
+              <li>サブリース付きで買主が見つからない</li>
+              <li>入居者・管理でトラブルを抱えている</li>
+              <li>低層・狭小で断られた</li>
+              <li>査定を依頼したが、そもそも返事が来ない</li>
+            </ul>
+          </div>
         </li>
-        <li class="flow__step">
-          <span class="flow__no">03</span>
-          <h3 class="flow__h3">7日で白黒つける</h3>
-          <p>買う・買わないをはっきりお伝えします。買えない場合も、その理由をお返しします。返事を保留にしません。</p>
+
+        <li class="reason">
+          <p class="reason__no"><span>03</span></p>
+          <div class="reason__body">
+            <h3 class="reason__h3">契約書と重要事項説明書は当社で作成します</h3>
+            <p class="reason__text">
+              ドラフトの作成・チェックは当社が引き受けます。取引先アンケートで最も評価をいただいているのがこの部分です。
+              社長が営業を兼ねている会社さまほど、ここの手間が効きます。
+            </p>
+            <dl class="reason__stat">
+              <div><dt>年間買取</dt><dd><b class="num">1,000</b><span>件超</span></dd></div>
+              <div><dt>融資審査の待ち</dt><dd><b class="num">0</b><span>日</span></dd></div>
+            </dl>
+          </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ 03 強い領域 ============ -->
-  <section class="sec" id="area">
+  <!-- ============ CTA ============ -->
+  <div class="ctaBlock">
+    <div class="wrap ctaBlock__inner">
+      <p class="ctaBlock__note">図面を送るだけ。<b>完全無料・即日回答</b></p>
+      <a class="btn btn--primary btn--lg" href="#form">無料査定を依頼する</a>
+    </div>
+  </div>
+
+  <!-- ============ 売却までの流れ ============ -->
+  <section class="flowSec" id="flow">
     <div class="wrap">
-      <h2 class="sec-h">
-        <span class="sec-h__en">STRENGTH</span>
-        <span class="sec-h__ja">当社が強い領域</span>
+      <h2 class="sec-h sec-h--inv">
+        <span class="sec-h__en">FLOW</span>
+        <span class="sec-h__ja">売却までの流れ</span>
       </h2>
+      <p class="sec__sub sec__sub--inv">図面をお送りいただいてから決済までの4ステップです。書類の作成は当社が引き受けます。</p>
 
-      <div class="area">
-        <div class="area__block">
-          <h3 class="area__h3">大阪・関西の区分</h3>
-          <p class="area__body">主戦場は大阪市内中心部から近郊まで。京都・兵庫もお受けします。一棟もご相談ください。</p>
-          <p class="area__stat"><b class="num">61</b><span>%</span><i>昨年取引の関西比率</i></p>
-        </div>
-        <div class="area__block">
-          <h3 class="area__h3">関東の区分</h3>
-          <p class="area__body">東京都・横浜・千葉・埼玉。関西と同じ体制で、同じ速さでお返しします。</p>
-          <p class="area__stat"><b class="num">23</b><span>%</span><i>昨年取引の関東比率</i></p>
-        </div>
-        <div class="area__block">
-          <h3 class="area__h3">現金決済</h3>
-          <p class="area__body">融資特約を付けません。審査待ちで日程が動くことがなく、築年数のある物件もそのまま検討できます。</p>
-          <p class="area__stat"><b class="num">0</b><span>日</span><i>融資審査の待ち時間</i></p>
-        </div>
-      </div>
-
-      <p class="area__note">
-        買取の可否は物件ごとの判断です。一律の基準は設けていないため、迷う物件こそお送りください。
-      </p>
+      <ol class="steps">
+        <li class="step">
+          <p class="step__num">STEP 1</p>
+          <div class="step__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6h16l8 8v28H12z"/><path d="M28 6v8h8"/><path d="M18 24h12M18 31h12"/>
+            </svg>
+          </div>
+          <h3 class="step__h3">図面を送る</h3>
+          <p class="step__text">フォーム・メール・電話のいずれでも。マイソクや販売図面をそのままお送りください。</p>
+        </li>
+        <li class="step">
+          <p class="step__num">STEP 2</p>
+          <div class="step__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="16"/><path d="M24 15v9l7 4"/>
+            </svg>
+          </div>
+          <h3 class="step__h3">当日中に机上回答</h3>
+          <p class="step__text">担当が直接お返しします。追加資料が必要な場合も、その連絡を当日中に入れます。</p>
+        </li>
+        <li class="step">
+          <p class="step__num">STEP 3</p>
+          <div class="step__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 40V20l16-12 16 12v20z"/><path d="M19 40V27h10v13"/>
+            </svg>
+          </div>
+          <h3 class="step__h3">現地・書類を確認</h3>
+          <p class="step__text">確定金額をお出しします。机上と金額が動く場合は、その理由を先にお伝えします。</p>
+        </li>
+        <li class="step">
+          <p class="step__num">STEP 4</p>
+          <div class="step__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 12h28v24H10z"/><path d="M10 20h28"/><path d="M17 28h8"/>
+            </svg>
+          </div>
+          <h3 class="step__h3">契約・決済</h3>
+          <p class="step__text">契約書と重要事項説明書は当社で作成。現金決済のため融資審査の期間がありません。</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ 04 書類 ============ -->
-  <section class="paperwork" id="paperwork">
-    <div class="paperwork__inner">
-      <div class="wrap">
-        <p class="paperwork__eyebrow">少人数で回している会社さまへ</p>
-        <h2 class="paperwork__h2">契約書と重要事項説明書は、<br>当社で作ります。</h2>
-        <p class="paperwork__body">
-          ドラフトの作成・チェックは当社が引き受けます。取引先アンケートで最も評価をいただいているのがこの部分です。
-          社長が営業を兼ねている会社さまほど、ここの手間が効きます。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 事例 ============ -->
+  <!-- ============ 取扱物件 ============ -->
   <section class="sec" id="cases">
     <div class="wrap">
       <h2 class="sec-h">
         <span class="sec-h__en">CASE</span>
         <span class="sec-h__ja">取扱物件</span>
       </h2>
-      <p class="sec__sub">
-        直近で取得した区分ワンルームです。築年数・面積・現況を問わず、継続的に取得しています。
-      </p>
+      <p class="sec__sub">直近で取得した区分ワンルームです。築年数・面積・現況を問わず、継続的に取得しています。</p>
 
       <!--
-        実データ（2026/08/04 時点の取扱物件5件）を匿名化して掲載。
-        原本は docs/source/cases/ 。
+        実データ（2026/08/04 時点の取扱物件5件）を匿名化して掲載。原本は docs/source/cases/ 。
         ・物件名と番地は載せていない（全件「賃貸中」で入居者・区分所有者の特定につながるため）
-        ・価格は載せていない（仕入れ水準の開示になるため掲載可否は経営判断。
-          載せる場合は cases__price のコメントを外して数値を入れる）
+        ・価格は載せていない（仕入れ水準の開示になるため掲載可否は経営判断）
       -->
       <ul class="cases">
         <li class="cases__item">
@@ -314,62 +455,129 @@
     </div>
   </section>
 
-  <!-- ============ 06 FAQ ============ -->
-  <section class="sec sec--tint" id="faq">
+  <!-- ============ 取引先の声 ============ -->
+  <section class="sec sec--tint" id="voices">
+    <div class="wrap">
+      <h2 class="sec-h">
+        <span class="sec-h__en">VOICE</span>
+        <span class="sec-h__ja">取引先の声</span>
+      </h2>
+      <p class="sec__sub">四半期ごとに実施している取引先アンケートより。担当者評価は5段階です。</p>
+
+      <!--
+        ▼▼ 掲載許諾の確認が必要 ▼▼
+        取引先アンケート（IER 顧客満足度調査）の回答を匿名化して掲載している。
+        社名・担当者名は伏せているが、公開には回答者の許諾を取ること。
+        許諾が取れない場合はこのセクションを削除する。
+      -->
+      <ul class="voices">
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で5点">★★★★★</p>
+          <blockquote class="voice__text">レスポンスがダントツで早く、こちらの売主様との交渉もしやすい。こちらのわがままにも柔軟に対応いただき、大変満足しています。</blockquote>
+          <p class="voice__who">仲介会社さま／担当者評価 5.0</p>
+        </li>
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で5点">★★★★★</p>
+          <blockquote class="voice__text">ダメなものはダメとハッキリ言って頂けるので、助かります。行ける物件に関しては、頑張ってもらえていると感じています。</blockquote>
+          <p class="voice__who">買取業者さま／担当者評価 5.0</p>
+        </li>
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で5点">★★★★★</p>
+          <blockquote class="voice__text">机上をいつもすぐに返してくださいます。LINEでスピード感のあるやり取りが出来るため助かっています。</blockquote>
+          <p class="voice__who">仲介会社さま／担当者評価 5.0</p>
+        </li>
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で5点">★★★★★</p>
+          <blockquote class="voice__text">御社内の稟議承認が取れてからの段取りの良さと返答の速さが非常にありがたいです。言ったことは必ず履行してくれます。</blockquote>
+          <p class="voice__who">仲介会社さま／担当者評価 5.0</p>
+        </li>
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で4点">★★★★<span>★</span></p>
+          <blockquote class="voice__text">契約に関して大変協力的で資料等の準備にもご丁寧に対応下さいました。契約書を作成して頂いたのでありがたかったです。</blockquote>
+          <p class="voice__who">仲介会社さま／担当者評価 5.0</p>
+        </li>
+        <li class="voice">
+          <p class="voice__stars" aria-label="5点満点で5点">★★★★★</p>
+          <blockquote class="voice__text">買取価格も早くお返事いただけるので助かってます。決済の希望時期など無理なご相談もさせていただいてますが、柔軟に対応いただいてます。</blockquote>
+          <p class="voice__who">仲介会社さま／担当者評価 5.0</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <div class="ctaBlock">
+    <div class="wrap ctaBlock__inner">
+      <p class="ctaBlock__note">手元で止まっている1件から。<b>完全無料・即日回答</b></p>
+      <a class="btn btn--primary btn--lg" href="#form">無料査定を依頼する</a>
+    </div>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec" id="faq">
     <div class="wrap">
       <h2 class="sec-h">
         <span class="sec-h__en">FAQ</span>
-        <span class="sec-h__ja">よくいただく確認</span>
+        <span class="sec-h__ja">よくいただく質問</span>
       </h2>
 
       <div class="faq">
         <details class="faq__item">
-          <summary>買取基準は公開していますか</summary>
+          <summary><span class="faq__mark">Q</span>買取基準は公開していますか</summary>
           <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
             <p>一律の基準は公開していません。同じ築年数・同じエリアでも、現況や書類の状態で判断が変わるためです。基準に照らして送るかどうか迷うより、図面をお送りいただくほうが早く結論が出ます。</p>
           </div>
         </details>
         <details class="faq__item">
-          <summary>金額はいつ、どこまで確定しますか</summary>
+          <summary><span class="faq__mark">Q</span>金額はいつ、どこまで確定しますか</summary>
           <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
             <p>机上の目安は当日中にお返しします。確定金額は現地・書類の確認後です。机上と確定で金額が動く場合は、その理由を先にお伝えします。</p>
           </div>
         </details>
         <details class="faq__item">
-          <summary>契約書類はどちらが作りますか</summary>
+          <summary><span class="faq__mark">Q</span>契約書類はどちらが作りますか</summary>
           <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
             <p>当社で作成します。契約書・重要事項説明書のドラフト作成とチェックをお引き受けします。</p>
           </div>
         </details>
         <details class="faq__item">
-          <summary>決済までどのくらいかかりますか</summary>
+          <summary><span class="faq__mark">Q</span>決済までどのくらいかかりますか</summary>
           <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
             <p>現金決済のため融資審査の期間がありません。前倒しのご相談も含め、日程はご希望を伺って調整します。</p>
           </div>
         </details>
         <details class="faq__item">
-          <summary>1件だけの相談でも構いませんか</summary>
+          <summary><span class="faq__mark">Q</span>1件だけの相談でも構いませんか</summary>
           <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
             <p>構いません。継続のお取引を前提にしていません。手元で止まっている1件からお送りください。</p>
+          </div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="faq__mark">Q</span>査定を依頼したら営業の電話が続きますか</summary>
+          <div class="faq__body">
+            <span class="faq__mark faq__mark--a">A</span>
+            <p>担当が1名でご対応します。回答のご連絡と、必要な確認のご連絡だけです。ご希望があればメールやLINEでのやり取りに切り替えます。</p>
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- ============ 07 フォーム ============ -->
+  <!-- ============ フォーム ============ -->
   <section class="sec sec--form" id="form">
     <div class="wrap">
       <h2 class="sec-h">
         <span class="sec-h__en">CONTACT</span>
-        <span class="sec-h__ja">物件を送る</span>
+        <span class="sec-h__ja">無料査定を依頼する</span>
       </h2>
+      <p class="sec__sub">物件が特定できる情報だけで足ります。図面をお持ちであれば、内容の記入は不要です。</p>
 
       <div class="formCard">
-        <p class="form__lead">
-          物件が特定できる情報だけで足ります。図面をお持ちであれば、内容の記入は不要です。
-        </p>
-
         <!--
           ▼▼ 送信先を設定するまで CV は記録されません ▼▼
           action を実際のエンドポイントに差し替える（README 参照）
@@ -416,7 +624,10 @@
             </label>
           </div>
 
-          <button class="btn btn--primary btn--submit" type="submit">この内容で送る</button>
+          <button class="btn btn--primary btn--stack btn--submit" type="submit">
+            <span class="btn__note">完全無料・即日回答</span>
+            <span class="btn__main">この内容で送る</span>
+          </button>
 
           <p class="form__alt">
             フォームが使いづらい場合は、お電話でも受け付けています<br>
@@ -459,8 +670,11 @@
 
 <!-- モバイル固定CTA -->
 <div class="dock" id="dock" hidden>
-  <a class="dock__tel" href="tel:0120000000" data-track="tel_dock">電話で相談</a>
-  <a class="dock__form" href="#form">図面を送る</a>
+  <a class="dock__tel" href="tel:0120000000" data-track="tel_dock">電話</a>
+  <a class="dock__form" href="#form">
+    <span class="dock__note">完全無料・即日回答</span>
+    <span class="dock__main">無料査定を依頼する</span>
+  </a>
 </div>
 
 <script src="script.js" defer></script>
