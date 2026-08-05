@@ -896,44 +896,30 @@ table { border-collapse: collapse; width: 100%; }
   .step__h3 { margin-top: 10px; font-size: 15px; }
   .step__text { margin-top: 6px; font-size: 12px; line-height: 1.75; }
 
-  /* ---- 比較表は行ごとのカードに ---- */
-  .cmp { overflow: visible; border: 0; border-radius: 0; }
-  .cmp__table { min-width: 0; }
-  .cmp__table thead { display: none; }
-  .cmp__table,
-  .cmp__table tbody,
-  .cmp__table tr,
-  .cmp__table th,
-  .cmp__table td { display: block; }
-  .cmp__table tr {
+  /* ---- 比較表は表のまま画面幅に収める ----
+     横に並べて見比べられることが表の機能なので、
+     カードに分解せず、文字と余白を詰めて3列を維持する。 */
+  .cmp {
+    overflow: visible;
     border: 1px solid var(--line);
     border-radius: 8px;
-    overflow: hidden;
   }
-  .cmp__table tr + tr { margin-top: 10px; }
-  .cmp__table tbody th {
-    width: auto;
-    padding: 10px 14px;
-    font-size: 14px;
-    border-bottom: 1px solid var(--line);
-  }
+  .cmp__table { min-width: 0; table-layout: fixed; }
+  .cmp__table th,
   .cmp__table td {
-    position: relative;
-    padding: 10px 14px 10px 62px;
-    text-align: left;
-    font-size: 14px;
-    border-bottom: 1px solid var(--line-2);
+    padding: 9px 7px;
+    font-size: 11.5px;
+    line-height: 1.55;
   }
-  .cmp__table td:last-child { border-bottom: 0; }
-  .cmp__table td::before {
-    position: absolute;
-    left: 14px; top: 10px;
-    font-size: 11px;
-    font-weight: 700;
+  .cmp__table thead th { padding-block: 8px; font-size: 11px; }
+  .cmp__table thead th.cmp__us { font-size: 12px; }
+  .cmp__table tbody th {
+    width: 27%;
+    padding-left: 9px;
+    font-size: 11.5px;
   }
-  .cmp__table td.cmp__us::before { content: "当社"; color: var(--brand); }
-  .cmp__table td.cmp__them::before { content: "他社"; color: var(--ink-3); }
-  .cmp__table tbody tr:last-child td { border-bottom: 0; }
+  .cmp__table td.cmp__us b { font-size: 12px; }
+  .cmp__note { margin-top: 10px; font-size: 10px; }
 
   /* ---- 理由：番号を小さくして縦の間を詰める ---- */
   .reason { padding: 18px 18px 20px; }
