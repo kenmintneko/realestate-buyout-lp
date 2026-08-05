@@ -323,16 +323,155 @@ table { border-collapse: collapse; width: 100%; }
   letter-spacing: 0.06em;
 }
 .quote__body { padding: 18px 20px 20px; }
-.quote__submit { margin-top: 18px; width: 100%; }
 
-/* FV は縦の余裕が少ないので、同じ項目数でも詰めて置く */
-.form--compact .form__row + .form__row { margin-top: 14px; }
-.form--compact .form__label { margin-bottom: 6px; font-size: 13px; }
-.form--compact .form__input,
-.form--compact .form__textarea { padding: 11px 13px; border-radius: 10px; }
-.form--compact .form__file { padding: 9px 11px; font-size: 13px; }
-.form--compact .form__consent { margin-top: 16px; font-size: 13px; }
-.form--compact .form__consent input { width: 18px; height: 18px; }
+/* ============ ステップ表示 ============ */
+.qsteps {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.qsteps span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.qsteps i { font-style: normal; color: var(--text-3); }
+.qsteps[data-current="1"] span:first-of-type,
+.qsteps[data-current="2"] span:last-of-type {
+  background: var(--grad-solid);
+  color: #fff;
+}
+/* グラデーション面（FVフォームのヘッダー）に乗る場合 */
+.qsteps--onGrad span {
+  background: rgba(255, 255, 255, .26);
+  color: rgba(255, 255, 255, .82);
+}
+.qsteps--onGrad i { color: rgba(255, 255, 255, .7); }
+.qsteps--onGrad[data-current="1"] span:first-of-type,
+.qsteps--onGrad[data-current="2"] span:last-of-type {
+  background: #fff;
+  color: var(--teal-dp);
+}
+
+/* ============ 2ステップフォーム ============ */
+.quote__row + .quote__row { margin-top: 14px; }
+.quote__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.quote__selectWrap { position: relative; }
+.quote__selectWrap::after {
+  content: "";
+  position: absolute;
+  right: 15px; top: 50%;
+  width: 8px; height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid var(--teal-dk);
+  border-bottom: 2px solid var(--teal-dk);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.quote__select {
+  appearance: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 38px 12px 13px;
+  transition: border-color .16s, box-shadow .16s;
+}
+.quote__select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(72, 180, 172, .14);
+}
+
+.qstep__block {
+  padding: 16px 16px 18px;
+  background: #fbfdfc;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+.qstep__no {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.qstep__no b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  font-family: var(--en);
+  font-size: 13px;
+  color: #fff;
+  background: var(--grad-solid);
+}
+.qstep__or {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+  position: relative;
+}
+.qstep__or::before,
+.qstep__or::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12%;
+  height: 1px;
+  background: var(--line);
+}
+.qstep__or::before { left: 0; }
+.qstep__or::after { right: 0; }
+
+.qform__next { margin-top: 18px; width: 100%; }
+.qform__back {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--teal-dk);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.form__error--block {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* FV は縦の余裕が少ないので詰めて置く */
+.quote .qstep__block { padding: 14px 14px 16px; }
+.quote .quote__row + .quote__row { margin-top: 12px; }
+.quote .form__row + .form__row { margin-top: 14px; }
+.quote .form__input { padding: 11px 13px; border-radius: 10px; }
+.quote .form__file { padding: 9px 11px; font-size: 13px; }
+.quote .form__consent { margin-top: 16px; font-size: 13px; }
+.quote .form__consent input { width: 18px; height: 18px; }
 .quote__tel {
   margin-top: 18px;
   padding-top: 16px;

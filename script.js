@@ -1,20 +1,21 @@
 /* 物上げ業者向け 買取LP #1
-   JS は 3つだけ：スクロール表示／モバイル固定CTA／フォーム検証
-   フォームは FV と最下部の2つあり、同じ検証を name 属性ベースで適用する。
+   JS は 3つ：スクロール表示／モバイル固定CTA／2ステップフォーム
+
+   フォームは FV と最下部の2つ。どちらも同じ2ステップ構成：
+     STEP1 物件情報（マイソク添付、または概要のセレクト）
+     STEP2 ご連絡先（会社名・担当者名・電話・メール・同意）
+   ページ遷移せず切り替えるのは、添付ファイルを保持したまま送信するため
+   （GET では file を次ページに渡せない）。
+
    計測は fbq・gtag が読み込まれていれば送る（未設置でもエラーにしない） */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 計測（タグ未設置でも落ちない） ---------- */
   function track(name, params) {
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', name, params || {});
-    }
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', name, params || {});
-    }
+    if (typeof window.fbq === 'function') window.fbq('track', name, params || {});
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
   }
 
   /* ---------- スクロール表示 ---------- */
@@ -42,7 +43,6 @@
 
   if (dock && fv) {
     dock.hidden = false;
-
     var updateDock = function () {
       var pastFv = fv.getBoundingClientRect().bottom < 0;
       var inForm = formSec
@@ -50,17 +50,12 @@
         : false;
       dock.classList.toggle('is-in', pastFv && !inForm);
     };
-
     var ticking = false;
     window.addEventListener('scroll', function () {
       if (ticking) return;
       ticking = true;
-      window.requestAnimationFrame(function () {
-        updateDock();
-        ticking = false;
-      });
+      window.requestAnimationFrame(function () { updateDock(); ticking = false; });
     }, { passive: true });
-
     updateDock();
   }
 
@@ -71,14 +66,14 @@
     });
   });
 
-  /* ---------- フォーム検証（FV・最下部の両方に適用） ---------- */
-  var RULES = [
+  /* ---------- 2ステップフォーム ---------- */
+  var STEP2_RULES = [
     { name: 'company', msg: '会社名を入力してください' },
     { name: 'name',    msg: 'ご担当者名を入力してください' },
     { name: 'tel',     msg: '電話番号を入力してください',
       test: function (v) { return /^[0-9+\-()\s]{10,}$/.test(v); },
       invalidMsg: '電話番号の形式を確認してください' },
-    { name: 'email',   optional: true,
+    { name: 'email',   msg: 'メールアドレスを入力してください',
       test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
       invalidMsg: 'メールアドレスの形式を確認してください' }
   ];
@@ -102,16 +97,42 @@
     field.parentNode.appendChild(p);
   }
 
-  function validate(form) {
+  function showBlockError(container, msg) {
+    var old = container.querySelector('.form__error--block');
+    if (old) old.remove();
+    if (!msg) return;
+    var p = document.createElement('p');
+    p.className = 'form__error form__error--block';
+    p.setAttribute('role', 'alert');
+    p.textContent = msg;
+    container.appendChild(p);
+  }
+
+  /* STEP1：マイソクの添付か、物件概要のいずれかが入っていれば進める */
+  function validateStep1(form, step1) {
+    var file = form.querySelector('[name="files"]');
+    var hasFile = file && file.files && file.files.length > 0;
+    var picked = ['area', 'type', 'age', 'status'].some(function (n) {
+      var el = form.querySelector('[name="' + n + '"]');
+      return el && el.value !== '';
+    });
+
+    if (!hasFile && !picked) {
+      showBlockError(step1, 'マイソクを添付するか、物件の概要をお選びください。');
+      return false;
+    }
+    showBlockError(step1, null);
+    return true;
+  }
+
+  function validateStep2(form) {
     var firstBad = null;
 
-    RULES.forEach(function (rule) {
+    STEP2_RULES.forEach(function (rule) {
       var field = form.querySelector('[name="' + rule.name + '"]');
       if (!field) return;
       var v = field.value.trim();
-
       if (!v) {
-        if (rule.optional) { clearError(field); return; }
         setError(field, rule.msg);
         if (!firstBad) firstBad = field;
         return;
@@ -124,7 +145,6 @@
       clearError(field);
     });
 
-    // 同意チェック
     var consent = form.querySelector('.form__consent');
     var agree = form.querySelector('[name="agree"]');
     if (consent) {
@@ -138,20 +158,52 @@
       consent.insertAdjacentElement('afterend', p);
       if (!firstBad) firstBad = agree;
     }
-
     return firstBad;
   }
 
   function initForm(form) {
+    var step1 = form.querySelector('[data-step="1"]');
+    var step2 = form.querySelector('[data-step="2"]');
+    var next = form.querySelector('[data-next]');
+    var back = form.querySelector('[data-back]');
+    var indicator = form.closest('.quote, .formCard');
+    if (indicator) indicator = indicator.querySelector('.qsteps');
+
+    function setStep(n) {
+      step1.hidden = (n !== 1);
+      step2.hidden = (n !== 2);
+      if (indicator) indicator.setAttribute('data-current', String(n));
+      var top = form.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    if (next) {
+      next.addEventListener('click', function () {
+        if (!validateStep1(form, step1)) return;
+        setStep(2);
+        var first = form.querySelector('[name="company"]');
+        if (first) {
+          window.setTimeout(function () { first.focus({ preventScroll: true }); }, reduceMotion ? 0 : 450);
+        }
+        track('InitiateCheckout', { content_name: 'buyout_step1' });
+      });
+    }
+
+    if (back) {
+      back.addEventListener('click', function () { setStep(1); });
+    }
+
     // 入力し直したらその場でエラーを消す
-    Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) {
-      field.addEventListener('input', function () {
+    Array.prototype.forEach.call(form.querySelectorAll('input, textarea, select'), function (field) {
+      var ev = (field.tagName === 'SELECT' || field.type === 'file') ? 'change' : 'input';
+      field.addEventListener(ev, function () {
         if (field.getAttribute('aria-invalid')) clearError(field);
+        if (step1 && !step1.hidden) showBlockError(step1, null);
       });
     });
 
     form.addEventListener('submit', function (e) {
-      var firstBad = validate(form);
+      var firstBad = validateStep2(form);
       if (firstBad) {
         e.preventDefault();
         firstBad.focus();
@@ -159,7 +211,6 @@
         return;
       }
 
-      // 送信先が未設定のまま公開されると問い合わせが消える
       var action = form.getAttribute('action') || '';
       if (action.indexOf('REPLACE_WITH_FORM_ENDPOINT') !== -1) {
         e.preventDefault();
@@ -180,5 +231,5 @@
     });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.form'), initForm);
+  Array.prototype.forEach.call(document.querySelectorAll('.qform'), initForm);
 })();
