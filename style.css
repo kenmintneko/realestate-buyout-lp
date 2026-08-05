@@ -528,32 +528,6 @@ table { border-collapse: collapse; width: 100%; }
 .reason__h3 { font-size: clamp(18px, 3.4vw, 22px); }
 .reason__text { margin-top: 12px; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
 
-.checks { margin-top: 18px; display: grid; gap: 8px; }
-@media (min-width: 640px) {
-  .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
-}
-.checks li {
-  position: relative;
-  padding-left: 28px;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.checks li::before {
-  content: "";
-  position: absolute; left: 0; top: 5px;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: var(--brand);
-}
-.checks li::after {
-  content: "";
-  position: absolute; left: 5px; top: 10px;
-  width: 7px; height: 4px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: rotate(-45deg);
-}
-
 /* ============ 売却までの流れ ============ */
 .flowSec {
   padding-block: var(--sec-y);
@@ -924,8 +898,6 @@ table { border-collapse: collapse; width: 100%; }
   .reason { padding: 18px 18px 20px; }
   .reason__no { font-size: 32px; margin-bottom: 2px; }
   .reason__text { margin-top: 10px; font-size: 14px; }
-  .checks { margin-top: 14px; }
-  .checks li { font-size: 13px; }
 
   /* ---- FV ---- */
   .fv { padding-block: 22px 32px; }
