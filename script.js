@@ -1,5 +1,5 @@
 /* 物上げ業者向け 買取LP #1
-   JS は 4つだけ：押印モーション／スクロール表示／固定CTA／フォーム検証
+   JS は 3つだけ：スクロール表示／モバイル固定CTA／フォーム検証
    計測は fbq・gtag が読み込まれていれば送る（未設置でもエラーにしない） */
 (function () {
   'use strict';
@@ -13,24 +13,6 @@
     }
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, params || {});
-    }
-  }
-
-  /* ---------- 受付印 ---------- */
-  var chit = document.querySelector('.chit');
-  if (chit) {
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      chit.classList.add('is-stamped');
-    } else {
-      var chitObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-stamped');
-            chitObs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.4 });
-      chitObs.observe(chit);
     }
   }
 
@@ -194,7 +176,7 @@
         notice = document.createElement('p');
         notice.className = 'form__error form__error--endpoint';
         notice.setAttribute('role', 'alert');
-        notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（050-8892-3591）。';
+        notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（0120-xxxx-xxxx）。';
         form.querySelector('.btn--submit').insertAdjacentElement('afterend', notice);
       }
       console.error('[LP] form action が未設定です。README.md「フォーム送信先」を参照して差し替えてください。');

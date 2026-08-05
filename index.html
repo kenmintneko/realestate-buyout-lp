@@ -66,21 +66,21 @@
 
       <div class="fv__action">
         <div class="fv__cta">
-          <a class="btn btn--primary" href="#form">図面を送って金額を聞く</a>
-          <a class="btn btn--tel" href="tel:05088923591" data-track="tel_fv">
+          <a class="btn btn--primary btn--stack" href="#form">
+            <span class="btn__note">完全無料・即日回答</span>
+            <span class="btn__main">図面を送って金額を聞く</span>
+          </a>
+          <!-- ▼ 電話番号は仮。実際のフリーダイヤルに差し替える（tel: の数字も） -->
+          <a class="btn btn--tel" href="tel:0120000000" data-track="tel_fv">
             <span class="btn__telLabel">電話で相談</span>
-            <span class="btn__telNo">050-8892-3591</span>
+            <span class="btn__telNo">0120-xxxx-xxxx</span>
           </a>
         </div>
 
         <dl class="facts">
           <div class="facts__item">
             <dt>年間買取</dt>
-            <dd><b class="num">1,100</b><span>件</span></dd>
-          </div>
-          <div class="facts__item">
-            <dt>取引社数</dt>
-            <dd><b class="num">250</b><span>社超</span></dd>
+            <dd><b class="num">1,000</b><span>件超</span></dd>
           </div>
           <div class="facts__item">
             <dt>机上回答</dt>
@@ -92,54 +92,17 @@
 
       <!-- 狭い画面では CSS の order で CTA より前に表示する（DOM順は CTA が先） -->
       <div class="fv__visual">
-
         <!--
           ▼▼ 差し替え推奨 ▼▼
-          担当者を撮影した切り抜き（透過PNG/WebP、縦横比 400:460 前後）に差し替える。
-          撮影の指示は docs/LP_v1_運用メモ.md「FVの人物写真」を参照。
+          Pexels のフリー素材（photo ID 7845290）を仮で使用。
+          Pexels License は商用利用可・クレジット不要だが、
+          「写っている人物がサービスを推奨しているように見せる使い方」は禁止条項。
+          実際の担当者を撮影した写真に差し替えるのが本筋。
+          詳細は docs/LP_v1_運用メモ.md「FVの人物写真」を参照。
         -->
         <figure class="portrait">
-          <img src="assets/portrait-placeholder.svg" alt="買取を担当する営業担当者" width="400" height="420" loading="eager" decoding="async">
+          <img src="assets/portrait.jpg" alt="" width="800" height="800" loading="eager" decoding="async">
         </figure>
-
-        <!-- シグネチャー：空欄の机上査定カード -->
-        <figure class="chit" aria-labelledby="chit-title">
-        <div class="chit__inner">
-          <div class="chit__head">
-            <span class="chit__title" id="chit-title">机上査定　返答書</span>
-            <span class="chit__no">No.______</span>
-          </div>
-
-          <dl class="chit__rows">
-            <div class="chit__row">
-              <dt>物件</dt>
-              <dd class="chit__blank">貴社ご紹介物件</dd>
-            </div>
-            <div class="chit__row">
-              <dt>所在</dt>
-              <dd class="chit__blank"></dd>
-            </div>
-            <div class="chit__row">
-              <dt>築年</dt>
-              <dd class="chit__blank">問いません</dd>
-            </div>
-            <div class="chit__row chit__row--answer">
-              <dt>回答</dt>
-              <dd><b>当日中</b>にお返しします</dd>
-            </div>
-          </dl>
-
-          <figcaption>
-            図面が届いた日のうちに、机上の目安をお返しします。<br>
-            買う・買わないの結論は7日以内に。
-          </figcaption>
-        </div>
-
-          <div class="chit__stamp" aria-hidden="true">
-            <span class="chit__stampText">受付</span>
-          </div>
-        </figure>
-
       </div>
 
     </div>
@@ -430,7 +393,7 @@
 
           <p class="form__alt">
             フォームが使いづらい場合は、お電話でも受け付けています<br>
-            <a class="form__tel" href="tel:05088923591" data-track="tel_form">050-8892-3591</a>
+            <a class="form__tel" href="tel:0120000000" data-track="tel_form">0120-xxxx-xxxx</a>
             <span class="form__telNote">平日 9:30〜18:30</span>
           </p>
         </form>
@@ -469,7 +432,7 @@
 
 <!-- モバイル固定CTA -->
 <div class="dock" id="dock" hidden>
-  <a class="dock__tel" href="tel:05088923591" data-track="tel_dock">電話で相談</a>
+  <a class="dock__tel" href="tel:0120000000" data-track="tel_dock">電話で相談</a>
   <a class="dock__form" href="#form">図面を送る</a>
 </div>
 
