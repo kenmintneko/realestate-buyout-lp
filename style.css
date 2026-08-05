@@ -213,11 +213,20 @@ img { max-width: 100%; display: block; }
 .portrait {
   margin: 0 auto;
   width: min(100%, 330px);
+}
+.portrait__circle {
   aspect-ratio: 1;
   padding: 4px;
   border-radius: 50%;
   background: var(--grad);
   box-shadow: 0 18px 44px rgba(47, 143, 136, .2);
+}
+.portrait__note {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
 }
 .portrait img {
   width: 100%;
