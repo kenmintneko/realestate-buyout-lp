@@ -786,28 +786,28 @@ img { max-width: 100%; display: block; }
   .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 }
 .cases__item {
+  display: flex;
+  flex-direction: column;
   padding: 22px 24px 24px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
 }
-/* ダミーである事実を画面上でも隠さない（差し替え漏れ防止） */
-.cases__item.is-dummy {
-  border-style: dashed;
-  border-color: #d9a03c;
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(217, 160, 60, .06) 14px 28px);
-}
 .cases__tag {
-  display: inline-block;
-  font-size: 10px;
+  align-self: flex-start;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #a9741c;
-  background: rgba(217, 160, 60, .16);
-  padding: 4px 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+  background: var(--tint);
+  padding: 5px 14px;
   border-radius: 999px;
   margin-bottom: 16px;
+}
+/* 訴求に直結する条件（築古・サブリース付き）はブランド色で立てる */
+.cases__tag--pick {
+  color: #fff;
+  background: var(--grad-solid);
 }
 .cases__spec > div {
   display: grid;
@@ -820,9 +820,16 @@ img { max-width: 100%; display: block; }
 .cases__spec dt { color: var(--text-3); }
 .cases__spec dd { margin: 0; }
 .cases__note {
-  margin-top: 14px;
-  font-family: var(--en);
-  font-size: 11px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--teal-dk);
+}
+.cases__foot {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 12px;
   color: var(--text-3);
 }
 

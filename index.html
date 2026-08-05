@@ -249,47 +249,78 @@
     <div class="wrap">
       <h2 class="sec-h">
         <span class="sec-h__en">CASE</span>
-        <span class="sec-h__ja">買取事例</span>
+        <span class="sec-h__ja">取扱物件</span>
       </h2>
+      <p class="sec__sub">
+        直近で取得した区分ワンルームです。築年数・面積・現況を問わず、継続的に取得しています。
+      </p>
 
       <!--
-        ▼▼ 差し替え必須 ▼▼
-        以下3件はレイアウト確認用のダミーです。掲載可否の決裁を取り、
-        NA様から受領した実データに差し替えてから配信すること。
-        未差し替えのまま公開すると景表法上の問題になり得ます。
+        実データ（2026/08/04 時点の取扱物件5件）を匿名化して掲載。
+        原本は docs/source/cases/ 。
+        ・物件名と番地は載せていない（全件「賃貸中」で入居者・区分所有者の特定につながるため）
+        ・価格は載せていない（仕入れ水準の開示になるため掲載可否は経営判断。
+          載せる場合は cases__price のコメントを外して数値を入れる）
       -->
       <ul class="cases">
-        <li class="cases__item is-dummy">
-          <p class="cases__tag">ダミー</p>
+        <li class="cases__item">
+          <p class="cases__tag cases__tag--pick">築42年</p>
           <dl class="cases__spec">
-            <div><dt>所在</dt><dd>大阪市○○区</dd></div>
-            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-            <div><dt>築年</dt><dd>○○年</dd></div>
-            <div><dt>状況</dt><dd>他社で金額が伸びず</dd></div>
+            <div><dt>所在</dt><dd>東京都杉並区</dd></div>
+            <div><dt>最寄り</dt><dd>京王線 徒歩7分</dd></div>
+            <div><dt>専有</dt><dd>14.71㎡</dd></div>
+            <div><dt>築年</dt><dd>1984年11月</dd></div>
+            <div><dt>現況</dt><dd>賃貸中</dd></div>
           </dl>
-          <p class="cases__note">回答まで○日／決済まで○日</p>
+          <p class="cases__note">築年数と面積を理由に断っていません</p>
         </li>
-        <li class="cases__item is-dummy">
-          <p class="cases__tag">ダミー</p>
+        <li class="cases__item">
+          <p class="cases__tag cases__tag--pick">サブリース継承</p>
           <dl class="cases__spec">
-            <div><dt>所在</dt><dd>大阪府○○市</dd></div>
-            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-            <div><dt>築年</dt><dd>○○年</dd></div>
-            <div><dt>状況</dt><dd>サブリース付き</dd></div>
+            <div><dt>所在</dt><dd>東京都中野区</dd></div>
+            <div><dt>最寄り</dt><dd>西武新宿線 徒歩6分</dd></div>
+            <div><dt>専有</dt><dd>25.71㎡</dd></div>
+            <div><dt>築年</dt><dd>2017年2月</dd></div>
+            <div><dt>現況</dt><dd>賃貸中（サブリース契約を継承）</dd></div>
           </dl>
-          <p class="cases__note">回答まで○日／決済まで○日</p>
+          <p class="cases__note">サブリース付きのまま引き受けています</p>
         </li>
-        <li class="cases__item is-dummy">
-          <p class="cases__tag">ダミー</p>
+        <li class="cases__item">
+          <p class="cases__tag">大阪市</p>
           <dl class="cases__spec">
-            <div><dt>所在</dt><dd>東京都○○区</dd></div>
-            <div><dt>種別</dt><dd>区分ワンルーム</dd></div>
-            <div><dt>築年</dt><dd>○○年</dd></div>
-            <div><dt>状況</dt><dd>入居者トラブルあり</dd></div>
+            <div><dt>所在</dt><dd>大阪市淀川区</dd></div>
+            <div><dt>最寄り</dt><dd>阪急神戸本線 徒歩10分</dd></div>
+            <div><dt>専有</dt><dd>28.52㎡</dd></div>
+            <div><dt>築年</dt><dd>2022年3月</dd></div>
+            <div><dt>現況</dt><dd>賃貸中</dd></div>
           </dl>
-          <p class="cases__note">回答まで○日／決済まで○日</p>
+          <p class="cases__note">主戦場は大阪市内中心部から近郊まで</p>
+        </li>
+        <li class="cases__item">
+          <p class="cases__tag">大阪市</p>
+          <dl class="cases__spec">
+            <div><dt>所在</dt><dd>大阪市西区</dd></div>
+            <div><dt>最寄り</dt><dd>Osaka Metro中央線 徒歩5分</dd></div>
+            <div><dt>専有</dt><dd>21.31㎡</dd></div>
+            <div><dt>築年</dt><dd>2018年12月</dd></div>
+            <div><dt>現況</dt><dd>賃貸中</dd></div>
+          </dl>
+          <p class="cases__note">20㎡台の区分も対象です</p>
+        </li>
+        <li class="cases__item">
+          <p class="cases__tag">東京都</p>
+          <dl class="cases__spec">
+            <div><dt>所在</dt><dd>東京都板橋区</dd></div>
+            <div><dt>最寄り</dt><dd>東武東上線 徒歩10分</dd></div>
+            <div><dt>専有</dt><dd>26.71㎡</dd></div>
+            <div><dt>築年</dt><dd>2017年12月</dd></div>
+            <div><dt>現況</dt><dd>賃貸中</dd></div>
+          </dl>
+          <p class="cases__note">関東は東京都・横浜・千葉・埼玉が対象</p>
         </li>
       </ul>
+
+      <p class="cases__foot">2026年8月時点の取扱物件より。物件名・所在地の詳細は非公開です。</p>
     </div>
   </section>
 
