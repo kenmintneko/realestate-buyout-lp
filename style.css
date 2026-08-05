@@ -225,17 +225,24 @@ table { border-collapse: collapse; width: 100%; }
   flex-wrap: wrap;
   gap: 14px;
 }
+/* 金の太枠は border では出せないので、外側にグラデーションを敷いて
+   内側の白い箱で抜く（MOTAのバッジと同じ勲章の見え方） */
 .badge {
+  padding: 3.5px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #b5831a 0%, #f4e29a 22%, #d9ae3c 50%, #f6e8ae 74%, #a8761a 100%);
+  box-shadow: 0 8px 22px rgba(150, 110, 20, .22);
+}
+.badge__inner {
   display: flex;
   align-items: center;
   gap: 0;
-  padding: 12px 10px;
+  padding: 10px 8px;
   background: var(--paper);
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(62, 58, 57, .1);
+  border-radius: 21px;
 }
 .badge__laurel {
-  height: 92px;
+  height: 100px;
   width: auto;
   flex: none;
 }
@@ -287,8 +294,9 @@ table { border-collapse: collapse; width: 100%; }
 
 @media (max-width: 459px) {
   .badges { gap: 10px; }
-  .badge { padding: 10px 6px; }
-  .badge__laurel { height: 80px; }
+  .badge { padding: 3px; border-radius: 20px; }
+  .badge__inner { padding: 8px 4px; border-radius: 17px; }
+  .badge__laurel { height: 86px; }
   .badge__label { font-size: 11px; }
   .badge__value b { font-size: 26px; }
   .badge__value span { font-size: 16px; }

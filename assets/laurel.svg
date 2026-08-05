@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 112" width="56" height="112" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 116" width="60" height="116" aria-hidden="true">
   <!--
-    実績バッジの左右に置く月桂樹（ローレル）。
-    右側は CSS の scaleX(-1) で反転して使う。
-    弧は左端、葉は弧の付け根から中央側（右上）へ流れる。下ほど長く水平寄り、
-    上ほど短く立ち上がる。
+    実績バッジの左右に置く月桂樹（ローレル）。右側は CSS の scaleX(-1) で反転して使う。
+    弧は内側（テキスト側）、葉は外へ放射する。下ほど大きく、上ほど小さく畳む。
   -->
   <defs>
     <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#a97c1c"/>
-      <stop offset=".28" stop-color="#dcb84f"/>
-      <stop offset=".52" stop-color="#f7eec0"/>
-      <stop offset=".76" stop-color="#dbb54c"/>
-      <stop offset="1" stop-color="#9d7217"/>
+      <stop offset="0" stop-color="#b5831a"/>
+      <stop offset=".32" stop-color="#e6c352"/>
+      <stop offset=".56" stop-color="#f6e49b"/>
+      <stop offset=".8" stop-color="#dfb840"/>
+      <stop offset="1" stop-color="#a8761a"/>
     </linearGradient>
     <linearGradient id="goldStem" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#966d14"/>
-      <stop offset="1" stop-color="#d3ac44"/>
+      <stop offset="0" stop-color="#9c6e14"/>
+      <stop offset="1" stop-color="#d9ae3c"/>
     </linearGradient>
-    <!-- 葉：原点から右へ伸びる、先の尖ったレンズ形 -->
-    <path id="leaf" d="M0 0C5 -4.2 15 -4.4 21 0C15 4.4 5 4.2 0 0Z"/>
+    <!-- 葉：原点から右へ伸びる、幅広で先の尖ったレンズ形 -->
+    <path id="leaf" d="M0 0C4.5 -5.4 14 -6.2 22 0C14 6.2 4.5 5.4 0 0Z"/>
   </defs>
 
-  <!-- 茎 -->
-  <path d="M15 103C8 83 6 60 12 39C18 23 26 14 36 8"
-        fill="none" stroke="url(#goldStem)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 茎（内側の弧） -->
+  <path d="M45 110C31 90 23 63 27 35C30 19 37 10 47 5"
+        fill="none" stroke="url(#goldStem)" stroke-width="2.6" stroke-linecap="round"/>
 
-  <!-- 葉（下から上へ。角度は 0°=右、負=上向き） -->
-  <g fill="url(#gold)">
-    <use href="#leaf" transform="translate(13 98) rotate(-20) scale(1.02)"/>
-    <use href="#leaf" transform="translate(10 85) rotate(-28) scale(1)"/>
-    <use href="#leaf" transform="translate(8 72)  rotate(-36) scale(.96)"/>
-    <use href="#leaf" transform="translate(8 59)  rotate(-44) scale(.92)"/>
-    <use href="#leaf" transform="translate(11 46) rotate(-52) scale(.85)"/>
-    <use href="#leaf" transform="translate(16 34) rotate(-60) scale(.76)"/>
-    <use href="#leaf" transform="translate(23 23) rotate(-68) scale(.64)"/>
-    <use href="#leaf" transform="translate(31 14) rotate(-76) scale(.5)"/>
+  <!-- 葉。角度は 0°=右、90°=下、180°=左、270°=上 -->
+  <g fill="url(#gold)" stroke="#a8761a" stroke-width=".85" stroke-linejoin="round">
+    <use href="#leaf" transform="translate(43 106) rotate(126) scale(1.16)"/>
+    <use href="#leaf" transform="translate(36 95)  rotate(140) scale(1.19)"/>
+    <use href="#leaf" transform="translate(30 83)  rotate(154) scale(1.17)"/>
+    <use href="#leaf" transform="translate(26 70)  rotate(167) scale(1.12)"/>
+    <use href="#leaf" transform="translate(24 57)  rotate(178) scale(1.05)"/>
+    <use href="#leaf" transform="translate(25 45)  rotate(190) scale(.97)"/>
+    <use href="#leaf" transform="translate(28 34)  rotate(203) scale(.87)"/>
+    <use href="#leaf" transform="translate(32 25)  rotate(217) scale(.76)"/>
+    <use href="#leaf" transform="translate(37 17)  rotate(234) scale(.62)"/>
+    <use href="#leaf" transform="translate(43 10)  rotate(252) scale(.47)"/>
   </g>
 </svg>
