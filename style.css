@@ -169,10 +169,20 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: 0 8px 20px rgba(72, 180, 172, .24);
 }
 
+/* 1行目「投資用ワンルームの高価買取なら」15文字が左カラム（約600px）に
+   1行で収まる上限が 36px */
 .fv__h1 {
-  font-size: clamp(26px, 5.2vw, 38px);
-  line-height: 1.45;
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.42;
   letter-spacing: 0.01em;
+}
+/* 2行目の社名。「〜ならネクサスエージェント」の型なので社名を立てる */
+.fv__brand {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 1.08em;
+  color: var(--teal-dp);
+  letter-spacing: 0.02em;
 }
 .fv__h1 em {
   font-style: normal;
