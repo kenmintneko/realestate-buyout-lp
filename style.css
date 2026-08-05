@@ -152,6 +152,8 @@ table { border-collapse: collapse; width: 100%; }
     column-gap: 44px;
     align-items: start;
   }
+  /* フォームが縦に長いので、左のコピーはその高さの中央に置く */
+  .fv__copy { align-self: center; }
 }
 
 /* 呼びかけ＝選別装置。見出しと並ぶ大きさで出す */
@@ -320,44 +322,17 @@ table { border-collapse: collapse; width: 100%; }
   font-weight: 700;
   letter-spacing: 0.06em;
 }
-.quote__body { padding: 20px 22px 22px; }
-.quote__row + .quote__row { margin-top: 14px; }
-.quote__label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.quote__selectWrap { position: relative; }
-.quote__selectWrap::after {
-  content: "";
-  position: absolute;
-  right: 16px; top: 50%;
-  width: 8px; height: 8px;
-  margin-top: -6px;
-  border-right: 2px solid var(--teal-dk);
-  border-bottom: 2px solid var(--teal-dk);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-.quote__select {
-  appearance: none;
-  width: 100%;
-  font-family: inherit;
-  font-size: 16px;
-  color: var(--text);
-  background: #fbfdfc;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 13px 40px 13px 14px;
-  transition: border-color .16s, box-shadow .16s;
-}
-.quote__select:focus {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 4px rgba(72, 180, 172, .14);
-}
-.quote__submit { margin-top: 20px; width: 100%; }
+.quote__body { padding: 18px 20px 20px; }
+.quote__submit { margin-top: 18px; width: 100%; }
+
+/* FV は縦の余裕が少ないので、同じ項目数でも詰めて置く */
+.form--compact .form__row + .form__row { margin-top: 14px; }
+.form--compact .form__label { margin-bottom: 6px; font-size: 13px; }
+.form--compact .form__input,
+.form--compact .form__textarea { padding: 11px 13px; border-radius: 10px; }
+.form--compact .form__file { padding: 9px 11px; font-size: 13px; }
+.form--compact .form__consent { margin-top: 16px; font-size: 13px; }
+.form--compact .form__consent input { width: 18px; height: 18px; }
 .quote__tel {
   margin-top: 18px;
   padding-top: 16px;

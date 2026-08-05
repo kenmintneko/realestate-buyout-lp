@@ -1,5 +1,6 @@
 /* 物上げ業者向け 買取LP #1
    JS は 3つだけ：スクロール表示／モバイル固定CTA／フォーム検証
+   フォームは FV と最下部の2つあり、同じ検証を name 属性ベースで適用する。
    計測は fbq・gtag が読み込まれていれば送る（未設置でもエラーにしない） */
 (function () {
   'use strict';
@@ -14,42 +15,6 @@
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, params || {});
     }
-  }
-
-  /* ---------- FVの簡易フォーム → 本フォームへ引き継ぐ ---------- */
-  var quoteBtn = document.querySelector('[data-jump]');
-  if (quoteBtn) {
-    quoteBtn.addEventListener('click', function () {
-      var area = document.getElementById('q-area');
-      var age = document.getElementById('q-age');
-      var size = document.getElementById('q-size');
-      var detail = document.getElementById('f-detail');
-
-      // 選んだ内容を本フォームの「物件の所在・築年・現況」に書き出す
-      if (detail) {
-        var parts = [];
-        if (area && area.value) parts.push('エリア：' + area.value);
-        if (age && age.value) parts.push('築年数：' + age.value);
-        if (size && size.value) parts.push('専有面積：' + size.value);
-        if (parts.length) {
-          var carried = parts.join('／');
-          detail.value = detail.value
-            ? carried + '\n' + detail.value
-            : carried + '\n';
-        }
-      }
-
-      var target = document.querySelector(quoteBtn.getAttribute('data-jump'));
-      if (!target) return;
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-
-      // スクロール後に最初の入力へフォーカスを送る
-      var first = document.getElementById('f-company');
-      if (first) {
-        window.setTimeout(function () { first.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
-      }
-      track('InitiateCheckout', { content_name: 'quote_form_fv' });
-    });
   }
 
   /* ---------- スクロール表示 ---------- */
@@ -106,27 +71,23 @@
     });
   });
 
-  /* ---------- フォーム検証 ---------- */
-  var form = document.querySelector('.form');
-  if (!form) return;
-
+  /* ---------- フォーム検証（FV・最下部の両方に適用） ---------- */
   var RULES = [
-    { id: 'f-company', msg: '会社名を入力してください' },
-    { id: 'f-name',    msg: 'ご担当者名を入力してください' },
-    { id: 'f-tel',     msg: '電話番号を入力してください', test: function (v) {
-        return /^[0-9+\-()\s]{10,}$/.test(v);
-      }, invalidMsg: '電話番号の形式を確認してください' },
-    { id: 'f-email',   optional: true, test: function (v) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      }, invalidMsg: 'メールアドレスの形式を確認してください' }
+    { name: 'company', msg: '会社名を入力してください' },
+    { name: 'name',    msg: 'ご担当者名を入力してください' },
+    { name: 'tel',     msg: '電話番号を入力してください',
+      test: function (v) { return /^[0-9+\-()\s]{10,}$/.test(v); },
+      invalidMsg: '電話番号の形式を確認してください' },
+    { name: 'email',   optional: true,
+      test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
+      invalidMsg: 'メールアドレスの形式を確認してください' }
   ];
 
-  function errorNodeFor(field) {
-    var next = field.nextElementSibling;
-    while (next && !next.classList.contains('form__error')) {
-      next = next.classList.contains('form__help') ? next.nextElementSibling : null;
-    }
-    return next;
+  function clearError(field) {
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+    var existing = field.parentNode.querySelector('.form__error');
+    if (existing) existing.remove();
   }
 
   function setError(field, msg) {
@@ -136,23 +97,16 @@
     var p = document.createElement('p');
     p.className = 'form__error';
     p.textContent = msg;
-    p.id = field.id + '-error';
+    p.id = (field.id || field.name) + '-error';
     field.setAttribute('aria-describedby', p.id);
     field.parentNode.appendChild(p);
   }
 
-  function clearError(field) {
-    field.removeAttribute('aria-invalid');
-    field.removeAttribute('aria-describedby');
-    var existing = errorNodeFor(field) || field.parentNode.querySelector('.form__error');
-    if (existing) existing.remove();
-  }
-
-  function validate() {
+  function validate(form) {
     var firstBad = null;
 
     RULES.forEach(function (rule) {
-      var field = document.getElementById(rule.id);
+      var field = form.querySelector('[name="' + rule.name + '"]');
       if (!field) return;
       var v = field.value.trim();
 
@@ -170,11 +124,13 @@
       clearError(field);
     });
 
-    var agree = document.getElementById('f-agree');
-    var consent = document.querySelector('.form__consent');
-    var consentErr = consent ? consent.parentNode.querySelector('.form__consent + .form__error') : null;
-    if (consentErr) consentErr.remove();
-
+    // 同意チェック
+    var consent = form.querySelector('.form__consent');
+    var agree = form.querySelector('[name="agree"]');
+    if (consent) {
+      var old = consent.nextElementSibling;
+      if (old && old.classList.contains('form__error')) old.remove();
+    }
     if (agree && !agree.checked) {
       var p = document.createElement('p');
       p.className = 'form__error';
@@ -186,38 +142,43 @@
     return firstBad;
   }
 
-  // 入力し直したらその場でエラーを消す
-  Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) {
-    field.addEventListener('input', function () {
-      if (field.getAttribute('aria-invalid')) clearError(field);
+  function initForm(form) {
+    // 入力し直したらその場でエラーを消す
+    Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) {
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid')) clearError(field);
+      });
     });
-  });
 
-  form.addEventListener('submit', function (e) {
-    var firstBad = validate();
-    if (firstBad) {
-      e.preventDefault();
-      firstBad.focus();
-      firstBad.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-      return;
-    }
-
-    // 送信先が未設定のまま公開されると問い合わせが消える
-    var action = form.getAttribute('action') || '';
-    if (action.indexOf('REPLACE_WITH_FORM_ENDPOINT') !== -1) {
-      e.preventDefault();
-      var notice = form.querySelector('.form__error--endpoint');
-      if (!notice) {
-        notice = document.createElement('p');
-        notice.className = 'form__error form__error--endpoint';
-        notice.setAttribute('role', 'alert');
-        notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（0120-xxxx-xxxx）。';
-        form.querySelector('.btn--submit').insertAdjacentElement('afterend', notice);
+    form.addEventListener('submit', function (e) {
+      var firstBad = validate(form);
+      if (firstBad) {
+        e.preventDefault();
+        firstBad.focus();
+        firstBad.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
       }
-      console.error('[LP] form action が未設定です。README.md「フォーム送信先」を参照して差し替えてください。');
-      return;
-    }
 
-    track('Lead', { content_name: 'buyout_inquiry_lp_v1' });
-  });
+      // 送信先が未設定のまま公開されると問い合わせが消える
+      var action = form.getAttribute('action') || '';
+      if (action.indexOf('REPLACE_WITH_FORM_ENDPOINT') !== -1) {
+        e.preventDefault();
+        var notice = form.querySelector('.form__error--endpoint');
+        if (!notice) {
+          notice = document.createElement('p');
+          notice.className = 'form__error form__error--endpoint';
+          notice.setAttribute('role', 'alert');
+          notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（0120-xxxx-xxxx）。';
+          form.querySelector('button[type="submit"]').insertAdjacentElement('afterend', notice);
+        }
+        console.error('[LP] form action が未設定です。README.md「フォーム送信先」を参照して差し替えてください。');
+        return;
+      }
+
+      var src = form.querySelector('[name="source"]');
+      track('Lead', { content_name: 'buyout_inquiry', source: src ? src.value : 'unknown' });
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.form'), initForm);
 })();

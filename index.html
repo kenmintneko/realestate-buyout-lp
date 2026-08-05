@@ -86,65 +86,62 @@
         </div>
       </div>
 
-      <!-- FVに置く簡易フォーム。選んだ内容は下の本フォームに引き継ぐ -->
+      <!--
+        FVのフォーム。最下部の CONTACT と同じ項目・同じ送信先。
+        hidden の source で、どちらから送信されたかを判別できるようにしている。
+      -->
       <div class="quote" id="quote">
         <div class="quote__head">
-          <p class="quote__lead"><b>30秒</b>で入力完了</p>
+          <p class="quote__lead"><b>1分</b>で入力完了</p>
           <p class="quote__title">かんたん査定依頼</p>
         </div>
 
         <div class="quote__body">
-          <div class="quote__row">
-            <label class="quote__label" for="q-area">物件のエリア</label>
-            <div class="quote__selectWrap">
-              <select class="quote__select" id="q-area">
-                <option value="">選択してください</option>
-                <option>大阪府</option>
-                <option>京都府</option>
-                <option>兵庫県</option>
-                <option>東京都</option>
-                <option>神奈川県</option>
-                <option>千葉県</option>
-                <option>埼玉県</option>
-                <option>その他</option>
-              </select>
-            </div>
-          </div>
+          <form class="form form--compact" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="source" value="fv">
 
-          <div class="quote__row">
-            <label class="quote__label" for="q-age">築年数</label>
-            <div class="quote__selectWrap">
-              <select class="quote__select" id="q-age">
-                <option value="">選択してください</option>
-                <option>10年以内</option>
-                <option>11〜20年</option>
-                <option>21〜30年</option>
-                <option>31〜40年</option>
-                <option>41年以上</option>
-                <option>わからない</option>
-              </select>
+            <div class="form__row">
+              <label class="form__label" for="fv-company">会社名<span class="req">必須</span></label>
+              <input class="form__input" type="text" id="fv-company" name="company" required autocomplete="organization" placeholder="株式会社○○不動産">
             </div>
-          </div>
 
-          <div class="quote__row">
-            <label class="quote__label" for="q-size">専有面積</label>
-            <div class="quote__selectWrap">
-              <select class="quote__select" id="q-size">
-                <option value="">選択してください</option>
-                <option>15㎡未満</option>
-                <option>15〜20㎡</option>
-                <option>20〜25㎡</option>
-                <option>25〜30㎡</option>
-                <option>30㎡以上</option>
-                <option>わからない</option>
-              </select>
+            <div class="form__row">
+              <label class="form__label" for="fv-name">ご担当者名<span class="req">必須</span></label>
+              <input class="form__input" type="text" id="fv-name" name="name" required autocomplete="name" placeholder="山田 太郎">
             </div>
-          </div>
 
-          <button class="btn btn--primary btn--stack quote__submit" type="button" data-jump="#form">
-            <span class="btn__note">完全無料・即日回答</span>
-            <span class="btn__main">無料査定を依頼する</span>
-          </button>
+            <div class="form__row">
+              <label class="form__label" for="fv-tel">電話番号<span class="req">必須</span></label>
+              <input class="form__input" type="tel" id="fv-tel" name="tel" required autocomplete="tel" inputmode="tel" placeholder="09012345678">
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="fv-email">メールアドレス</label>
+              <input class="form__input" type="email" id="fv-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.co.jp">
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="fv-file">図面（マイソク）</label>
+              <input class="form__file" type="file" id="fv-file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.heic">
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="fv-detail">物件の所在・築年・現況</label>
+              <textarea class="form__textarea" id="fv-detail" name="detail" rows="3" placeholder="例）大阪市西成区／築42年／サブリース付き"></textarea>
+            </div>
+
+            <div class="form__consent">
+              <input type="checkbox" id="fv-agree" name="agree" required>
+              <label for="fv-agree">
+                <a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します
+              </label>
+            </div>
+
+            <button class="btn btn--primary btn--stack quote__submit" type="submit">
+              <span class="btn__note">完全無料・即日回答</span>
+              <span class="btn__main">無料査定を依頼する</span>
+            </button>
+          </form>
 
           <p class="quote__tel">
             お急ぎの方はお電話でも受け付けています<br>
@@ -577,6 +574,7 @@
           action を実際のエンドポイントに差し替える（README 参照）
         -->
         <form class="form" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="source" value="bottom">
 
           <div class="form__row">
             <label class="form__label" for="f-company">会社名<span class="req">必須</span></label>
