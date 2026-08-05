@@ -92,7 +92,7 @@ table { border-collapse: collapse; width: 100%; }
   padding: 10px 18px; border-radius: 999px; font-size: 14px;
 }
 
-.num, .badges b, .reason__stat b {
+.num, .badges b {
   font-family: var(--en);
   font-variant-numeric: tabular-nums;
 }
@@ -749,18 +749,7 @@ table { border-collapse: collapse; width: 100%; }
   line-height: 1.95;
   color: var(--text-2);
 }
-.reason__stat {
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 36px;
-}
-.reason__stat dt { font-size: 11px; letter-spacing: 0.08em; color: var(--text-3); }
-.reason__stat dd { margin: 2px 0 0; display: flex; align-items: baseline; gap: 3px; }
-.reason__stat b { font-size: 28px; font-weight: 700; color: var(--teal-dp); line-height: 1.1; }
-.reason__stat span { font-size: 12px; color: var(--text-2); }
+
 
 /* チェックリスト */
 .checks {
