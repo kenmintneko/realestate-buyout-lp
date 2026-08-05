@@ -230,10 +230,12 @@ table { border-collapse: collapse; width: 100%; }
 .badge__suffix { font-size: 18px; font-weight: 700; }
 .badge__note { margin-top: 3px; font-size: 9px; line-height: 1.4; color: var(--ink-3); }
 
-@media (max-width: 459px) {
-  .badge__laurel { height: 74px; }
+/* スマホは2枚が縦に並ぶので、1枚の高さを詰める */
+@media (max-width: 767px) {
+  .badge__inner { padding: 6px 4px; }
+  .badge__laurel { height: 62px; }
   .badge__label { font-size: 11px; }
-  .badge__value b { font-size: 24px; }
+  .badge__value b { font-size: 23px; }
   .badge__value span, .badge__suffix { font-size: 15px; }
   .badge__note { font-size: 8px; }
 }
@@ -591,6 +593,9 @@ table { border-collapse: collapse; width: 100%; }
 .step__h3 { margin-top: 12px; font-size: 16px; }
 .step__text { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink-2); text-align: left; }
 
+/* スクロールできる旨のヒント。スマホの横スクロール時だけ出す */
+.scrollHint { display: none; }
+
 /* ============ 取扱物件 ============ */
 .cases { margin-top: 32px; display: grid; gap: 16px; }
 @media (min-width: 768px) {
@@ -838,4 +843,131 @@ table { border-collapse: collapse; width: 100%; }
 @media print {
   .dock, .topbar, .sec--form, .ctaBlock { display: none; }
   body { font-size: 11pt; }
+}
+
+/* =========================================================
+   スマホ最適化（767px 以下）
+   縦に積むと1ページ 9,000px を超えて読み通せないため、
+   カード群は横スクロール、STEPは2列、比較表は行ごとのカードに変換する。
+   ========================================================= */
+@media (max-width: 767px) {
+  :root { --sec-y: 44px; }
+
+  body { font-size: 15px; }
+
+  /* ---- 横スクロールのカード群（取扱物件・取引先の声）---- */
+  .cases,
+  .voices {
+    grid-auto-flow: column;
+    grid-auto-columns: 76%;
+    grid-template-columns: none;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    /* 画面端まで伸ばして「まだ続く」ことを見せる */
+    margin-inline: calc(var(--pad) * -1);
+    padding: 2px var(--pad) 12px;
+  }
+  .cases__item,
+  .voice { scroll-snap-align: start; }
+  .cases::-webkit-scrollbar,
+  .voices::-webkit-scrollbar { height: 4px; }
+  .cases::-webkit-scrollbar-thumb,
+  .voices::-webkit-scrollbar-thumb { background: #cfd3d6; border-radius: 999px; }
+
+  /* 横スクロールでは画面外のカードが透明のままになるので無効化する */
+  .cases__item.reveal,
+  .voice.reveal { opacity: 1; transform: none; }
+
+  .scrollHint {
+    display: block;
+    margin-top: 14px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  /* ---- STEP は 2×2 ---- */
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .step { padding: 16px 13px 18px; }
+  .step__icon { width: 44px; height: 44px; margin-top: 12px; }
+  .step__icon svg { width: 24px; height: 24px; }
+  .step__h3 { margin-top: 10px; font-size: 15px; }
+  .step__text { margin-top: 6px; font-size: 12px; line-height: 1.75; }
+
+  /* ---- 比較表は行ごとのカードに ---- */
+  .cmp { overflow: visible; border: 0; border-radius: 0; }
+  .cmp__table { min-width: 0; }
+  .cmp__table thead { display: none; }
+  .cmp__table,
+  .cmp__table tbody,
+  .cmp__table tr,
+  .cmp__table th,
+  .cmp__table td { display: block; }
+  .cmp__table tr {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .cmp__table tr + tr { margin-top: 10px; }
+  .cmp__table tbody th {
+    width: auto;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cmp__table td {
+    position: relative;
+    padding: 10px 14px 10px 62px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .cmp__table td:last-child { border-bottom: 0; }
+  .cmp__table td::before {
+    position: absolute;
+    left: 14px; top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cmp__table td.cmp__us::before { content: "当社"; color: var(--brand); }
+  .cmp__table td.cmp__them::before { content: "他社"; color: var(--ink-3); }
+  .cmp__table tbody tr:last-child td { border-bottom: 0; }
+
+  /* ---- 理由：番号を小さくして縦の間を詰める ---- */
+  .reason { padding: 18px 18px 20px; }
+  .reason__no { font-size: 32px; margin-bottom: 2px; }
+  .reason__text { margin-top: 10px; font-size: 14px; }
+  .checks { margin-top: 14px; }
+  .checks li { font-size: 13px; }
+
+  /* ---- FV ---- */
+  .fv { padding-block: 22px 32px; }
+  .fv__grid { gap: 20px; }
+  .hail { margin-bottom: 14px; padding: 6px 18px; }
+  .fv__lead { margin-top: 14px; font-size: 14px; }
+  .badges { margin-top: 18px; gap: 10px; }
+
+  /* ---- フォーム・見出し ---- */
+  .quote__head { padding: 18px 18px 12px; }
+  .quote__body { padding: 4px 18px 18px; }
+  .formCard { margin-top: 22px; padding: 20px 16px 22px; }
+  .sec__sub { margin-top: 12px; font-size: 14px; }
+  .cases,
+  .voices,
+  .reasons,
+  .steps,
+  .faq { margin-top: 24px; }
+  .cmp { margin-top: 24px; }
+
+  /* ---- CTAブロック ---- */
+  .ctaBlock { padding-block: 24px; }
+  .ctaBlock__note { margin-bottom: 12px; font-size: 14px; }
+
+  /* ---- 取扱物件カードの中身 ---- */
+  .cases__body { padding: 14px 16px 16px; }
+  .cases__spec > div { padding: 7px 0; font-size: 12px; grid-template-columns: 44px minmax(0, 1fr); }
+  .voice { padding: 16px 16px 14px; }
+  .voice__text { font-size: 13px; }
 }
