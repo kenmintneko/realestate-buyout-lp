@@ -116,27 +116,32 @@ table { border-collapse: collapse; width: 100%; }
 .topbar__lic { font-size: 11px; color: var(--text-3); letter-spacing: 0.04em; }
 @media (max-width: 639px) { .topbar__lic { display: none; } }
 
-/* ============ FV ============ */
+/* ============ FV ============
+   MOTA と同じ「濃い地色のベタ＋白文字＋白カード」。
+   ブランドのグラデーション（ライム→シアン）そのままだと白文字が読めないため、
+   ティール→グリーン→ライムに寄せて彩度と明度を落としている。 */
 .fv {
   position: relative;
   padding-block: 32px 44px;
-  background: var(--grad-face);
+  background: linear-gradient(118deg, #2b9990 0%, #4aa544 56%, #79ae1c 100%);
+  color: #fff;
   overflow: hidden;
 }
 .fv::before {
   content: "";
   position: absolute; inset: 0;
   background-image: var(--noise);
-  opacity: .35;
+  opacity: .22;
+  mix-blend-mode: overlay;
   pointer-events: none;
 }
 .fv::after {
   content: "";
   position: absolute;
-  top: -200px; right: -160px;
-  width: 560px; height: 560px;
+  top: -220px; right: -180px;
+  width: 620px; height: 620px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(148,195,25,.24) 0%, rgba(93,191,207,.18) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,255,255,.22) 0%, rgba(255,255,255,.08) 45%, transparent 70%);
   pointer-events: none;
 }
 @media (min-width: 760px) { .fv { padding-block: 48px 64px; } }
@@ -156,19 +161,19 @@ table { border-collapse: collapse; width: 100%; }
   .fv__copy { align-self: center; }
 }
 
-/* 呼びかけ＝選別装置。見出しと並ぶ大きさで出す */
+/* 呼びかけ＝選別装置。緑地の上なので白ピルに反転して出す */
 .hail {
   display: inline-block;
   font-size: clamp(19px, 4.2vw, 32px);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.08em;
-  color: #fff;
-  background: var(--grad-solid);
+  color: var(--teal-dp);
+  background: #fff;
   padding: 9px 26px;
   border-radius: 999px;
   margin-bottom: 20px;
-  box-shadow: 0 8px 20px rgba(72, 180, 172, .24);
+  box-shadow: 0 8px 20px rgba(20, 70, 50, .18);
 }
 
 /* 1行目「投資用ワンルームの高価買取なら」15文字が左カラム（約600px）に
@@ -178,42 +183,44 @@ table { border-collapse: collapse; width: 100%; }
   line-height: 1.42;
   letter-spacing: 0.01em;
 }
-/* 2行目の社名。「〜ならネクサスエージェント」の型なので社名を立てる */
+/* 2行目の社名。「〜ならネクサスエージェント」の型なので、
+   緑地の上で明るい黄色にして立てる */
 .fv__brand {
   display: inline-block;
   margin-top: 4px;
   font-size: 1.08em;
-  color: var(--teal-dp);
   letter-spacing: 0.02em;
+  color: #ffe07a;
 }
 .fv__h1 em {
   font-style: normal;
-  color: var(--teal-dp);
+  color: #fff;
   position: relative;
   white-space: nowrap;
 }
+/* 強調の下線は黄色（MOTAの黄色アクセントに相当） */
 .fv__h1 em::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0.06em;
-  height: 0.14em;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 0.16em;
   border-radius: 999px;
-  background: var(--grad);
-  opacity: .32;
+  background: #ffd54a;
+  opacity: .92;
 }
 
 .fv__lead {
   margin-top: 18px;
   font-size: 15px;
   line-height: 1.95;
-  color: var(--text-2);
+  color: rgba(255, 255, 255, .93);
 }
 .fv__lead strong {
   display: block;
   margin-bottom: 6px;
   font-size: clamp(17px, 3.4vw, 20px);
   font-weight: 700;
-  color: var(--teal-dp);
+  color: #fff;
 }
 
 /* ============ 実績バッジ（月桂樹つき）============
@@ -239,6 +246,7 @@ table { border-collapse: collapse; width: 100%; }
   gap: 0;
   padding: 10px 8px;
   background: var(--paper);
+  color: var(--text);
   border-radius: 21px;
 }
 .badge__laurel {
@@ -305,10 +313,12 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 /* ============ FV の簡易フォーム ============ */
+/* FV は白文字なので、白カードの中は文字色を戻す */
 .quote {
   background: var(--paper);
+  color: var(--text);
   border-radius: var(--r-card);
-  box-shadow: 0 18px 44px rgba(47, 143, 136, .16);
+  box-shadow: 0 18px 44px rgba(20, 70, 50, .22);
   overflow: hidden;
 }
 .quote__head {
