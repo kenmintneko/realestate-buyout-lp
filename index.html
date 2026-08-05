@@ -106,84 +106,21 @@
           <form class="qform" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
           <input type="hidden" name="source" value="fv">
 
-          <!-- STEP1：物件情報。マイソクがあれば添付だけで足りる -->
+          <!-- STEP1：マイソクの添付だけ。持っていない人は no-myosoku.html へ -->
           <div class="qstep" data-step="1">
             <div class="qstep__block">
-              <p class="qstep__no"><b>1</b>マイソクを添付</p>
+              <p class="qstep__label">マイソク（販売図面）を添付してください</p>
               <input class="form__file" type="file" id="fv-file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.heic">
               <p class="form__help">PDF・画像。複数選択できます。</p>
             </div>
 
-            <p class="qstep__or">マイソクがない場合は、以下をお選びください</p>
-
-            <div class="qstep__block">
-              <p class="qstep__no"><b>2</b>物件の概要</p>
-
-              <div class="quote__row">
-                <label class="quote__label" for="fv-area">エリア</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="fv-area" name="area">
-                    <option value="">選択してください</option>
-                    <option>大阪府</option>
-                    <option>京都府</option>
-                    <option>兵庫県</option>
-                    <option>東京都</option>
-                    <option>神奈川県</option>
-                    <option>千葉県</option>
-                    <option>埼玉県</option>
-                    <option>その他</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="fv-type">物件種別</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="fv-type" name="type">
-                    <option value="">選択してください</option>
-                    <option>区分ワンルーム</option>
-                    <option>区分（1K以上）</option>
-                    <option>一棟</option>
-                    <option>その他</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="fv-age">築年数</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="fv-age" name="age">
-                    <option value="">選択してください</option>
-                    <option>10年以内</option>
-                    <option>11〜20年</option>
-                    <option>21〜30年</option>
-                    <option>31〜40年</option>
-                    <option>41年以上</option>
-                    <option>わからない</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="fv-status">現況</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="fv-status" name="status">
-                    <option value="">選択してください</option>
-                    <option>賃貸中</option>
-                    <option>空室</option>
-                    <option>サブリース付き</option>
-                    <option>わからない</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
             <button class="btn btn--primary btn--stack qform__next" type="button" data-next>
-              <span class="btn__note">完全無料・即日回答</span>
-              <span class="btn__main">次へ（ご連絡先の入力）</span>
+              <span class="btn__note">完全無料</span>
+              <span class="btn__main">次へ</span>
             </button>
-          </div>
 
+            <p class="qstep__alt"><a href="no-myosoku.html">マイソクがない方はこちら</a></p>
+          </div>
           <!-- STEP2：ご連絡先。ここは「次へ」を押すまで表示されない -->
           <div class="qstep" data-step="2" hidden>
             <div class="form__row">
@@ -658,84 +595,21 @@
         <form class="qform" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
           <input type="hidden" name="source" value="bottom">
 
-          <!-- STEP1：物件情報。マイソクがあれば添付だけで足りる -->
+          <!-- STEP1：マイソクの添付だけ。持っていない人は no-myosoku.html へ -->
           <div class="qstep" data-step="1">
             <div class="qstep__block">
-              <p class="qstep__no"><b>1</b>マイソクを添付</p>
+              <p class="qstep__label">マイソク（販売図面）を添付してください</p>
               <input class="form__file" type="file" id="f-file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.heic">
               <p class="form__help">PDF・画像。複数選択できます。</p>
             </div>
 
-            <p class="qstep__or">マイソクがない場合は、以下をお選びください</p>
-
-            <div class="qstep__block">
-              <p class="qstep__no"><b>2</b>物件の概要</p>
-
-              <div class="quote__row">
-                <label class="quote__label" for="f-area">エリア</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="f-area" name="area">
-                    <option value="">選択してください</option>
-                    <option>大阪府</option>
-                    <option>京都府</option>
-                    <option>兵庫県</option>
-                    <option>東京都</option>
-                    <option>神奈川県</option>
-                    <option>千葉県</option>
-                    <option>埼玉県</option>
-                    <option>その他</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="f-type">物件種別</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="f-type" name="type">
-                    <option value="">選択してください</option>
-                    <option>区分ワンルーム</option>
-                    <option>区分（1K以上）</option>
-                    <option>一棟</option>
-                    <option>その他</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="f-age">築年数</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="f-age" name="age">
-                    <option value="">選択してください</option>
-                    <option>10年以内</option>
-                    <option>11〜20年</option>
-                    <option>21〜30年</option>
-                    <option>31〜40年</option>
-                    <option>41年以上</option>
-                    <option>わからない</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="quote__row">
-                <label class="quote__label" for="f-status">現況</label>
-                <div class="quote__selectWrap">
-                  <select class="quote__select" id="f-status" name="status">
-                    <option value="">選択してください</option>
-                    <option>賃貸中</option>
-                    <option>空室</option>
-                    <option>サブリース付き</option>
-                    <option>わからない</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
             <button class="btn btn--primary btn--stack qform__next" type="button" data-next>
-              <span class="btn__note">完全無料・即日回答</span>
-              <span class="btn__main">次へ（ご連絡先の入力）</span>
+              <span class="btn__note">完全無料</span>
+              <span class="btn__main">次へ</span>
             </button>
-          </div>
 
+            <p class="qstep__alt"><a href="no-myosoku.html">マイソクがない方はこちら</a></p>
+          </div>
           <!-- STEP2：ご連絡先。ここは「次へ」を押すまで表示されない -->
           <div class="qstep" data-step="2" hidden>
             <div class="form__row">

@@ -426,25 +426,19 @@ table { border-collapse: collapse; width: 100%; }
   color: #fff;
   background: var(--grad-solid);
 }
-.qstep__or {
-  margin: 14px 0;
-  text-align: center;
-  font-size: 12px;
+.qstep__label {
+  margin-bottom: 12px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--text-3);
-  position: relative;
+  letter-spacing: 0.02em;
 }
-.qstep__or::before,
-.qstep__or::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 12%;
-  height: 1px;
-  background: var(--line);
+.qstep__block--sub { margin-top: 14px; }
+.qstep__alt {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
 }
-.qstep__or::before { left: 0; }
-.qstep__or::after { right: 0; }
+.qstep__alt a { font-weight: 700; }
 
 .qform__next { margin-top: 18px; width: 100%; }
 .qform__back {

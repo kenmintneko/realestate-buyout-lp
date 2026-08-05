@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイソクがない場合の査定依頼｜株式会社ネクサスエージェント</title>
+<meta name="description" content="マイソク（販売図面）がなくても査定できます。エリア・物件種別・築年数・現況をお選びいただければ、当日中に机上の金額をお返しします。">
+<meta name="robots" content="noindex, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- ===== 計測タグ設置箇所 =====
+     index.html と同じ Meta ピクセル / GA4 のスニペットをここにも貼る。
+============================== -->
+</head>
+<body>
+<a class="skip" href="#form">査定依頼フォームへ移動</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <p class="topbar__brand">
+      <a href="index.html"><img class="topbar__logo" src="assets/logo.svg" alt="株式会社ネクサスエージェント" width="159" height="30"></a>
+    </p>
+    <p class="topbar__lic">宅建免許 国土交通大臣（2）第9256号</p>
+  </div>
+</header>
+
+<main class="sec sec--form" id="form">
+  <div class="wrap">
+    <h1 class="sec-h">
+      <span class="sec-h__en">ESTIMATE</span>
+      <span class="sec-h__ja">マイソクがない場合の査定依頼</span>
+    </h1>
+    <p class="sec__sub">
+      物件の概要をお選びいただければ査定できます。分かる範囲で構いません。<br>
+      当日中に机上の金額をお返しします。
+    </p>
+
+    <div class="formCard">
+      <p class="qsteps" data-current="1">
+        <span>STEP1 物件情報</span>
+        <i aria-hidden="true">›</i>
+        <span>STEP2 ご連絡先</span>
+      </p>
+
+      <!--
+        ▼▼ 送信先を設定するまで CV は記録されません ▼▼
+        action を index.html と同じエンドポイントに差し替える（README 参照）
+      -->
+      <form class="qform" action="REPLACE_WITH_FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="source" value="no-myosoku">
+
+        <!-- STEP1：物件の概要 -->
+        <div class="qstep" data-step="1">
+          <div class="qstep__block">
+            <p class="qstep__label">物件の概要をお選びください</p>
+
+            <div class="quote__row">
+              <label class="quote__label" for="n-area">エリア<span class="req">必須</span></label>
+              <div class="quote__selectWrap">
+                <select class="quote__select" id="n-area" name="area">
+                  <option value="">選択してください</option>
+                  <option>大阪府</option>
+                  <option>京都府</option>
+                  <option>兵庫県</option>
+                  <option>東京都</option>
+                  <option>神奈川県</option>
+                  <option>千葉県</option>
+                  <option>埼玉県</option>
+                  <option>その他</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quote__row">
+              <label class="quote__label" for="n-type">物件種別</label>
+              <div class="quote__selectWrap">
+                <select class="quote__select" id="n-type" name="type">
+                  <option value="">選択してください</option>
+                  <option>区分ワンルーム</option>
+                  <option>区分（1K以上）</option>
+                  <option>一棟</option>
+                  <option>その他</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quote__row">
+              <label class="quote__label" for="n-age">築年数</label>
+              <div class="quote__selectWrap">
+                <select class="quote__select" id="n-age" name="age">
+                  <option value="">選択してください</option>
+                  <option>10年以内</option>
+                  <option>11〜20年</option>
+                  <option>21〜30年</option>
+                  <option>31〜40年</option>
+                  <option>41年以上</option>
+                  <option>わからない</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quote__row">
+              <label class="quote__label" for="n-status">現況</label>
+              <div class="quote__selectWrap">
+                <select class="quote__select" id="n-status" name="status">
+                  <option value="">選択してください</option>
+                  <option>賃貸中</option>
+                  <option>空室</option>
+                  <option>サブリース付き</option>
+                  <option>わからない</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="qstep__block qstep__block--sub">
+            <p class="qstep__label">物件の所在・詳細（任意）</p>
+            <textarea class="form__textarea" id="n-detail" name="detail" rows="4" placeholder="例）大阪市西成区／築42年／サブリース付き／他社で金額が伸びず"></textarea>
+            <p class="form__help">分かる範囲でご記入ください。空欄でも構いません。</p>
+          </div>
+
+          <button class="btn btn--primary btn--stack qform__next" type="button" data-next>
+            <span class="btn__note">完全無料</span>
+            <span class="btn__main">次へ</span>
+          </button>
+
+          <p class="qstep__alt"><a href="index.html#quote">マイソクをお持ちの方はこちら</a></p>
+        </div>
+
+        <!-- STEP2：ご連絡先 -->
+        <div class="qstep" data-step="2" hidden>
+          <div class="form__row">
+            <label class="form__label" for="n-company">会社名<span class="req">必須</span></label>
+            <input class="form__input" type="text" id="n-company" name="company" autocomplete="organization" placeholder="株式会社○○不動産">
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="n-name">ご担当者名<span class="req">必須</span></label>
+            <input class="form__input" type="text" id="n-name" name="name" autocomplete="name" placeholder="山田 太郎">
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="n-tel">電話番号<span class="req">必須</span></label>
+            <input class="form__input" type="tel" id="n-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="09012345678">
+            <p class="form__help">机上の回答はお電話が最も早く済みます。</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="n-email">メールアドレス<span class="req">必須</span></label>
+            <input class="form__input" type="email" id="n-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.co.jp">
+          </div>
+
+          <div class="form__consent">
+            <input type="checkbox" id="n-agree" name="agree">
+            <label for="n-agree">
+              <a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します
+            </label>
+          </div>
+
+          <button class="btn btn--primary btn--stack btn--submit" type="submit">
+            <span class="btn__note">完全無料・即日回答</span>
+            <span class="btn__main">この内容で送る</span>
+          </button>
+
+          <button class="qform__back" type="button" data-back>物件情報の入力に戻る</button>
+        </div>
+      </form>
+
+      <p class="form__alt">
+        フォームが使いづらい場合は、お電話でも受け付けています<br>
+        <!-- ▼ 電話番号は仮。実際のフリーダイヤルに差し替える（tel: の数字も） -->
+        <a class="form__tel" href="tel:0120000000" data-track="tel_nomyosoku">0120-xxxx-xxxx</a>
+        <span class="form__telNote">平日 9:30〜18:30</span>
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__co">株式会社ネクサスエージェント</p>
+    <p class="foot__lic">宅地建物取引業免許　国土交通大臣（2）第9256号</p>
+
+    <div class="foot__offices">
+      <div class="foot__office">
+        <h3>大阪本店</h3>
+        <p>〒530-0015　大阪府大阪市北区中崎西2-4-12　梅田センタービル22F</p>
+        <p>TEL 050-8892-3591　FAX 06-6676-8037</p>
+      </div>
+      <div class="foot__office">
+        <h3>東京本社</h3>
+        <p>〒105-0004　東京都港区新橋1-11-7　新橋センタープレイス3F</p>
+        <p>TEL 050-5530-5597　FAX 03-3573-6160</p>
+      </div>
+    </div>
+
+    <ul class="foot__links">
+      <li><a href="index.html">トップページ</a></li>
+      <li><a href="https://nexus-agent.com/" target="_blank" rel="noopener">会社サイト</a></li>
+      <li><a href="privacy.html">個人情報の取り扱い</a></li>
+    </ul>
+
+    <p class="foot__copy">&copy; NEXUS AGENT Co., Ltd.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

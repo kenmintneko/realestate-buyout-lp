@@ -108,19 +108,29 @@
     container.appendChild(p);
   }
 
-  /* STEP1：マイソクの添付か、物件概要のいずれかが入っていれば進める */
+  /* STEP1：フォームの種類で条件が変わる
+       index.html      … マイソクの添付が必須（ない人は no-myosoku.html へ）
+       no-myosoku.html … エリアの選択が必須 */
   function validateStep1(form, step1) {
     var file = form.querySelector('[name="files"]');
-    var hasFile = file && file.files && file.files.length > 0;
-    var picked = ['area', 'type', 'age', 'status'].some(function (n) {
-      var el = form.querySelector('[name="' + n + '"]');
-      return el && el.value !== '';
-    });
+    var area = form.querySelector('[name="area"]');
 
-    if (!hasFile && !picked) {
-      showBlockError(step1, 'マイソクを添付するか、物件の概要をお選びください。');
-      return false;
+    if (file && !area) {
+      var hasFile = file.files && file.files.length > 0;
+      if (!hasFile) {
+        showBlockError(step1, 'マイソクを添付してください。お持ちでない場合は下のリンクからお進みください。');
+        return false;
+      }
+    } else if (area) {
+      if (!area.value) {
+        setError(area, 'エリアをお選びください');
+        showBlockError(step1, null);
+        area.focus();
+        return false;
+      }
+      clearError(area);
     }
+
     showBlockError(step1, null);
     return true;
   }
