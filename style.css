@@ -123,7 +123,7 @@ table { border-collapse: collapse; width: 100%; }
 .fv {
   position: relative;
   padding-block: 32px 44px;
-  background: linear-gradient(118deg, #2b9990 0%, #4aa544 56%, #79ae1c 100%);
+  background: #2f9b91;
   color: #fff;
   overflow: hidden;
 }
@@ -313,6 +313,30 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 /* ============ FV の簡易フォーム ============ */
+/* カード右上の黄色いシール（MOTAの「無料でできる」に相当） */
+.quote { position: relative; }
+.quote__seal {
+  position: absolute;
+  top: -18px; right: -14px;
+  z-index: 2;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: #ffc62b;
+  color: #4a3300;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px rgba(120, 80, 0, .28);
+  transform: rotate(-8deg);
+}
+@media (max-width: 459px) {
+  .quote__seal { width: 70px; height: 70px; font-size: 11px; top: -14px; right: -6px; }
+}
+
 /* FV は白文字なので、白カードの中は文字色を戻す */
 .quote {
   background: var(--paper);
@@ -322,23 +346,36 @@ table { border-collapse: collapse; width: 100%; }
   overflow: hidden;
 }
 .quote__head {
-  padding: 16px 22px 14px;
-  background: var(--grad-solid);
-  color: #fff;
+  padding: 22px 22px 16px;
+  background: var(--paper);
   text-align: center;
 }
-.quote__lead { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+.quote__lead {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--teal-dp);
+}
 .quote__lead b {
   font-family: var(--en);
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 700;
-  margin-right: 2px;
+  line-height: 1;
+  margin-right: 3px;
 }
 .quote__title {
-  margin-top: 2px;
-  font-size: 21px;
+  margin-top: 4px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--teal-dp);
+}
+.quote__sub {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12px;
+  color: var(--text-2);
 }
 .quote__body { padding: 18px 20px 20px; }
 
@@ -522,29 +559,30 @@ table { border-collapse: collapse; width: 100%; }
   cursor: pointer;
   transition: transform .18s, box-shadow .18s;
 }
+/* MOTA と同じ黒ピル。左に「完全無料」の白ピル、右に行動の文言 */
 .btn--primary {
   color: #fff;
-  background: var(--grad-solid);
-  box-shadow: var(--shadow-btn);
+  background: #1b1b1b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  gap: 14px;
 }
 .btn--primary:hover {
+  background: #313131;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(72, 180, 172, .38);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
 }
 .btn--primary:active { transform: translateY(0); }
 
-/* 上に条件、下に行動の2段組み */
-.btn--stack {
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 32px;
-  line-height: 1.3;
-}
-.btn__note {
-  font-size: 11px;
+.btn__free {
+  flex: none;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, .95);
+  letter-spacing: 0.06em;
+  color: #1b1b1b;
+  background: #fff;
+  padding: 5px 13px;
+  border-radius: 999px;
+  line-height: 1.2;
 }
 .btn__main { font-size: 16px; }
 
