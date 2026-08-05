@@ -131,15 +131,6 @@ img { max-width: 100%; display: block; }
 @media (max-width: 479px) {
   .topbar__logo { height: 25px; }
 }
-.topbar__unit {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #fff;
-  background: var(--grad-solid);
-  padding: 4px 12px;
-  border-radius: 999px;
-}
 .topbar__lic {
   font-size: 11px;
   color: var(--text-3);
