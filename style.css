@@ -342,6 +342,18 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: 0 0 0 3px rgba(31, 139, 130, .14);
 }
 
+/* 数値入力の右に単位を添える */
+.unitField { position: relative; }
+.unitField .form__input { padding-right: 58px; }
+.unitField__unit {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
 .qstep__block {
   padding: 15px;
   background: var(--bg);
@@ -587,17 +599,41 @@ table { border-collapse: collapse; width: 100%; }
   object-position: center 42%;
 }
 .cases__body { flex: 1; padding: 16px 18px 18px; }
+.cases__name {
+  font-size: 15px;
+  line-height: 1.45;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
 .cases__spec > div {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr);
-  gap: 10px;
-  padding: 8px 0;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--line-2);
   font-size: 13px;
 }
 .cases__spec dt { color: var(--ink-3); }
 .cases__spec dd { margin: 0; }
 .cases__spec > div:last-child { border-bottom: 0; }
+/* ネット利回りは訴求の要なので大きく出す */
+.cases__yield {
+  align-items: center;
+  background: var(--brand-bg);
+  margin-inline: -18px;
+  padding-inline: 18px;
+  border-bottom: 0;
+}
+.cases__yield dt { font-weight: 700; color: var(--brand-dk); }
+.cases__yield dd {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-dk);
+}
+.cases__yield dd b { font-size: 25px; margin-right: 1px; }
+
+/* 流れ STEP の注記 */
+.step__note { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-3); }
 .cases__foot { margin-top: 22px; text-align: center; font-size: 12px; color: var(--ink-3); }
 
 /* ============ 取引先の声 ============ */
@@ -922,7 +958,10 @@ table { border-collapse: collapse; width: 100%; }
 
   /* ---- 取扱物件カードの中身 ---- */
   .cases__body { padding: 14px 16px 16px; }
-  .cases__spec > div { padding: 7px 0; font-size: 12px; grid-template-columns: 44px minmax(0, 1fr); }
+  .cases__spec > div { padding: 6px 0; font-size: 12px; grid-template-columns: 78px minmax(0, 1fr); }
+  .cases__name { font-size: 14px; }
+  .cases__yield { margin-inline: -16px; padding-inline: 16px; }
+  .cases__yield dd b { font-size: 22px; }
   .voice { padding: 16px 16px 14px; }
   .voice__text { font-size: 13px; }
 }

@@ -111,25 +111,25 @@
 
   /* STEP1：フォームの種類で条件が変わる
        index.html      … 販売図面（マイソク）の添付が必須（ない人は no-myosoku.html へ）
-       no-myosoku.html … エリアの選択が必須 */
+       no-myosoku.html … 物件名の入力が必須 */
   function validateStep1(form, step1) {
     var file = form.querySelector('[name="files"]');
-    var area = form.querySelector('[name="area"]');
+    var property = form.querySelector('[name="property"]');
 
-    if (file && !area) {
+    if (property) {
+      if (!property.value.trim()) {
+        setError(property, '物件名をご入力ください');
+        showBlockError(step1, null);
+        property.focus();
+        return false;
+      }
+      clearError(property);
+    } else if (file) {
       var hasFile = file.files && file.files.length > 0;
       if (!hasFile) {
         showBlockError(step1, '販売図面（マイソク）を添付してください。お持ちでない場合は下のリンクからお進みください。');
         return false;
       }
-    } else if (area) {
-      if (!area.value) {
-        setError(area, 'エリアをお選びください');
-        showBlockError(step1, null);
-        area.focus();
-        return false;
-      }
-      clearError(area);
     }
 
     showBlockError(step1, null);
@@ -230,7 +230,7 @@
           notice = document.createElement('p');
           notice.className = 'form__error form__error--endpoint';
           notice.setAttribute('role', 'alert');
-          notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（0120-xxxx-xxxx）。';
+          notice.textContent = '送信先が未設定です。お急ぎの場合はお電話ください（050-8892-3591）。';
           form.querySelector('button[type="submit"]').insertAdjacentElement('afterend', notice);
         }
         console.error('[LP] form action が未設定です。README.md「フォーム送信先」を参照して差し替えてください。');

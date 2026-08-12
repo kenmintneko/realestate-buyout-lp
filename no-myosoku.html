@@ -31,7 +31,7 @@
   <div class="wrap">
     <h1 class="sec-h">販売図面（マイソク）がない場合の査定依頼</h1>
     <p class="sec__sub">
-      物件の概要をお選びいただければ査定できます。分かる範囲で構いません。<br>
+      物件の情報をご入力いただければ査定できます。分かる範囲で構いません。<br>
       当日中に机上の金額をお返しします。
     </p>
 
@@ -52,51 +52,36 @@
         <!-- STEP1：物件の概要 -->
         <div class="qstep" data-step="1">
           <div class="qstep__block">
-            <p class="qstep__label">物件の概要をお選びください</p>
+            <p class="qstep__label">物件の情報をご入力ください</p>
 
             <div class="quote__row">
-              <label class="quote__label" for="n-area">エリア<span class="req">必須</span></label>
-              <div class="quote__selectWrap">
-                <select class="quote__select" id="n-area" name="area">
-                  <option value="">選択してください</option>
-                  <option>大阪府</option>
-                  <option>京都府</option>
-                  <option>兵庫県</option>
-                  <option>東京都</option>
-                  <option>神奈川県</option>
-                  <option>千葉県</option>
-                  <option>埼玉県</option>
-                  <option>その他</option>
-                </select>
+              <label class="quote__label" for="n-name-prop">物件名<span class="req">必須</span></label>
+              <input class="form__input" type="text" id="n-name-prop" name="property" placeholder="例）○○マンション 302号室">
+            </div>
+
+            <div class="quote__row">
+              <label class="quote__label" for="n-size">㎡数（壁芯）</label>
+              <div class="unitField">
+                <input class="form__input" type="number" id="n-size" name="size" inputmode="decimal" step="0.01" min="0" placeholder="25.71">
+                <span class="unitField__unit">㎡</span>
               </div>
             </div>
 
             <div class="quote__row">
-              <label class="quote__label" for="n-type">物件種別</label>
-              <div class="quote__selectWrap">
-                <select class="quote__select" id="n-type" name="type">
-                  <option value="">選択してください</option>
-                  <option>区分ワンルーム</option>
-                  <option>区分（1K以上）</option>
-                  <option>一棟</option>
-                  <option>その他</option>
-                </select>
+              <label class="quote__label" for="n-rent">賃料</label>
+              <div class="unitField">
+                <input class="form__input" type="number" id="n-rent" name="rent" inputmode="numeric" step="1" min="0" placeholder="89790">
+                <span class="unitField__unit">円 / 月</span>
               </div>
             </div>
 
             <div class="quote__row">
-              <label class="quote__label" for="n-age">築年数</label>
-              <div class="quote__selectWrap">
-                <select class="quote__select" id="n-age" name="age">
-                  <option value="">選択してください</option>
-                  <option>10年以内</option>
-                  <option>11〜20年</option>
-                  <option>21〜30年</option>
-                  <option>31〜40年</option>
-                  <option>41年以上</option>
-                  <option>わからない</option>
-                </select>
+              <label class="quote__label" for="n-fee">管積等</label>
+              <div class="unitField">
+                <input class="form__input" type="number" id="n-fee" name="fee" inputmode="numeric" step="1" min="0" placeholder="8500">
+                <span class="unitField__unit">円 / 月</span>
               </div>
+              <p class="form__help">管理費と修繕積立金の合計です。</p>
             </div>
 
             <div class="quote__row">
@@ -106,17 +91,16 @@
                   <option value="">選択してください</option>
                   <option>賃貸中</option>
                   <option>空室</option>
-                  <option>サブリース付き</option>
-                  <option>わからない</option>
+                  <option>サブリース</option>
+                  <option>分からない</option>
                 </select>
               </div>
             </div>
           </div>
 
           <div class="qstep__block qstep__block--sub">
-            <p class="qstep__label">物件の所在・詳細（任意）</p>
-            <textarea class="form__textarea" id="n-detail" name="detail" rows="4" placeholder="例）大阪市西成区／築42年／サブリース付き／他社で金額が伸びず"></textarea>
-            <p class="form__help">分かる範囲でご記入ください。空欄でも構いません。</p>
+            <p class="qstep__label">その他ご要望（任意）</p>
+            <textarea class="form__textarea" id="n-detail" name="detail" rows="3" placeholder="例）目線◎◎円、決済時期のご希望など"></textarea>
           </div>
 
           <button class="btn btn--primary qform__next" type="button" data-next>
@@ -126,7 +110,6 @@
 
           <p class="qstep__alt"><a href="index.html#quote">販売図面（マイソク）をお持ちの方はこちら</a></p>
         </div>
-
         <!-- STEP2：ご連絡先 -->
         <div class="qstep" data-step="2" hidden>
           <div class="form__row">
@@ -168,8 +151,7 @@
 
       <p class="form__alt">
         フォームが使いづらい場合は、お電話でも受け付けています<br>
-        <!-- ▼ 電話番号は仮。実際のフリーダイヤルに差し替える（tel: の数字も） -->
-        <a class="form__tel" href="tel:0120000000" data-track="tel_nomyosoku">0120-xxxx-xxxx</a>
+                <a class="form__tel" href="tel:05088923591" data-track="tel_nomyosoku">050-8892-3591</a>
         <span class="form__telNote">平日 9:30〜18:30</span>
       </p>
     </div>
