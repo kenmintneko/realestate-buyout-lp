@@ -421,6 +421,8 @@ table { border-collapse: collapse; width: 100%; }
   min-height: 62px;
   margin-inline: auto;
 }
+/* CTAブロックのボタンはピルを置かないので、釣り合わせ用のスペーサーも消す */
+.btn--lg::after { content: none; }
 .qform__next {
   display: flex;
   width: 100%;
