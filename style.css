@@ -486,7 +486,13 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 14px;
   border-bottom: 1px solid var(--line);
 }
-.cmp__table thead th { padding-block: 13px; }
+.cmp__table thead th {
+  padding-block: 13px;
+  /* ヘッダーは色で区切るので罫線は引かない（色付きの上に出ると中途半端に見える） */
+  border-bottom: 0;
+}
+/* 左上の空セルは項目列と同じ地色にして、列として繋げる */
+.cmp__table thead th.cmp__label { background: var(--bg); }
 .cmp__table thead th.cmp__us {
   color: #fff;
   background: var(--brand);
