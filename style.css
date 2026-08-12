@@ -616,21 +616,21 @@ table { border-collapse: collapse; width: 100%; }
 .cases__spec dt { color: var(--ink-3); }
 .cases__spec dd { margin: 0; }
 .cases__spec > div:last-child { border-bottom: 0; }
-/* ネット利回りは訴求の要なので大きく出す */
+/* ネット利回りは訴求の要なので色と太字で立てる。
+   ただし列の位置は他の行と同じにする（dd の font-size を変えると
+   ベースラインがずれて値の左端が揃わなくなるため、数字だけ大きくする） */
 .cases__yield {
-  align-items: center;
   background: var(--brand-bg);
   margin-inline: -18px;
   padding-inline: 18px;
-  border-bottom: 0;
 }
 .cases__yield dt { font-weight: 700; color: var(--brand-dk); }
-.cases__yield dd {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--brand-dk);
+.cases__yield dd { font-weight: 700; color: var(--brand-dk); }
+.cases__yield dd b {
+  font-size: 19px;
+  line-height: 1;
+  margin-right: 1px;
 }
-.cases__yield dd b { font-size: 25px; margin-right: 1px; }
 
 /* 流れ STEP の注記 */
 .step__note { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-3); }
@@ -958,10 +958,10 @@ table { border-collapse: collapse; width: 100%; }
 
   /* ---- 取扱物件カードの中身 ---- */
   .cases__body { padding: 14px 16px 16px; }
-  .cases__spec > div { padding: 6px 0; font-size: 12px; grid-template-columns: 78px minmax(0, 1fr); }
+  .cases__spec > div { padding: 6px 0; font-size: 12px; grid-template-columns: 82px minmax(0, 1fr); }
   .cases__name { font-size: 14px; }
   .cases__yield { margin-inline: -16px; padding-inline: 16px; }
-  .cases__yield dd b { font-size: 22px; }
+  .cases__yield dd b { font-size: 17px; }
   .voice { padding: 16px 16px 14px; }
   .voice__text { font-size: 13px; }
 }
