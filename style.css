@@ -625,10 +625,11 @@ table { border-collapse: collapse; width: 100%; }
 /* ネット利回りは訴求の要なので色と太字で立てる。
    ただし列の位置は他の行と同じにする（dd の font-size を変えると
    ベースラインがずれて値の左端が揃わなくなるため、数字だけ大きくする） */
+/* 背景だけカードの端まで伸ばす。margin/padding をいじると grid の
+   列開始位置がずれて、値の左端が他の行と揃わなくなるため box-shadow で広げる */
 .cases__yield {
   background: var(--brand-bg);
-  margin-inline: -18px;
-  padding-inline: 18px;
+  box-shadow: -18px 0 0 var(--brand-bg), 18px 0 0 var(--brand-bg);
 }
 .cases__yield dt { font-weight: 700; color: var(--brand-dk); }
 .cases__yield dd { font-weight: 700; color: var(--brand-dk); }
@@ -966,7 +967,7 @@ table { border-collapse: collapse; width: 100%; }
   .cases__body { padding: 14px 16px 16px; }
   .cases__spec > div { padding: 6px 0; font-size: 12px; grid-template-columns: 82px minmax(0, 1fr); }
   .cases__name { font-size: 14px; }
-  .cases__yield { margin-inline: -16px; padding-inline: 16px; }
+  .cases__yield { box-shadow: -16px 0 0 var(--brand-bg), 16px 0 0 var(--brand-bg); }
   .cases__yield dd b { font-size: 17px; }
   .voice { padding: 16px 16px 14px; }
   .voice__text { font-size: 13px; }
