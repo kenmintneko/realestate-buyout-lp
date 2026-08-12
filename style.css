@@ -503,7 +503,6 @@ table { border-collapse: collapse; width: 100%; }
   background: #8b9298;
 }
 .cmp__table tbody th {
-  text-align: left;
   width: 32%;
   font-size: 14px;
   background: var(--bg);
@@ -580,7 +579,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .step__icon svg { width: 30px; height: 30px; }
 .step__h3 { margin-top: 12px; font-size: 16px; }
-.step__text { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink-2); text-align: left; }
+.step__text { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
 
 /* スクロールできる旨のヒント。スマホの横スクロール時だけ出す */
 .scrollHint { display: none; }
@@ -608,6 +607,7 @@ table { border-collapse: collapse; width: 100%; }
 .cases__name {
   font-size: 15px;
   line-height: 1.45;
+  text-align: center;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
@@ -654,12 +654,13 @@ table { border-collapse: collapse; width: 100%; }
   border: 1px solid var(--line);
   border-radius: var(--r);
 }
-.voice__stars { font-size: 15px; letter-spacing: 0.12em; color: var(--star); line-height: 1; }
+.voice__stars { font-size: 15px; letter-spacing: 0.12em; color: var(--star); line-height: 1; text-align: center; }
 .voice__stars span { color: var(--line); }
-.voice__text { margin-top: 12px; font-size: 14px; line-height: 1.85; }
+.voice__text { margin-top: 12px; font-size: 14px; line-height: 1.85; text-align: center; }
 .voice__who {
   margin-top: auto; padding-top: 14px;
   font-size: 12px; color: var(--ink-3);
+  text-align: center;
 }
 
 /* ============ FAQ ============ */
@@ -928,7 +929,6 @@ table { border-collapse: collapse; width: 100%; }
   .cmp__table thead th.cmp__us { font-size: 12px; }
   .cmp__table tbody th {
     width: 27%;
-    padding-left: 9px;
     font-size: 11.5px;
   }
   .cmp__table td.cmp__us b { font-size: 12px; }
