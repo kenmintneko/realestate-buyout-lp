@@ -211,7 +211,7 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--ink);
   border-radius: 12px;
 }
-.badge__laurel { height: 84px; width: auto; flex: none; }
+.badge__laurel { height: 96px; width: auto; flex: none; }
 .badge__laurel--r { transform: scaleX(-1); }
 .badge__body { text-align: center; padding-inline: 2px; line-height: 1.25; }
 .badge__label { font-size: 12px; font-weight: 700; color: var(--brand-dk); }
@@ -231,7 +231,7 @@ table { border-collapse: collapse; width: 100%; }
 /* スマホは2枚が縦に並ぶので、1枚の高さを詰める */
 @media (max-width: 767px) {
   .badge__inner { padding: 6px 4px; }
-  .badge__laurel { height: 62px; }
+  .badge__laurel { height: 72px; }
   .badge__label { font-size: 11px; }
   .badge__value b { font-size: 23px; }
   .badge__value span, .badge__suffix { font-size: 15px; }

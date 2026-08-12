@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 116" width="60" height="116" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 60 137" width="60" height="137" aria-hidden="true">
   <!--
     実績バッジの左右に置く月桂樹（ローレル）。右側は CSS の scaleX(-1) で反転して使う。
     弧は内側（テキスト側）、葉は外へ放射する。下ほど大きく、上ほど小さく畳む。
